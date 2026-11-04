@@ -1,0 +1,92 @@
+<div class="stats-row" style="grid-template-columns: repeat(4, 1fr);">
+                        <div class="stat-card">
+                            <div class="stat-label">Doanh thu hôm nay</div>
+                            <div class="stat-value" id="statDay">—</div>
+                            <div class="stat-sub" id="statOrders">0 đơn hàng</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Doanh thu tuần này</div>
+                            <div class="stat-value" id="statWeek">—</div>
+                            <div class="stat-sub">Tuần hiện tại</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Doanh thu tháng này</div>
+                            <div class="stat-value" id="statMonth">—</div>
+                            <div class="stat-sub">Tháng hiện tại</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Doanh thu năm nay</div>
+                            <div class="stat-value" id="statYear">—</div>
+                            <div class="stat-sub">Năm hiện tại</div>
+                        </div>
+                    </div>
+                    
+                    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
+                        <div style="font-size:1.1rem;font-weight:600;margin-bottom:15px;">Biểu đồ doanh thu tháng hiện tại</div>
+                        <div style="position:relative;height:300px;width:100%;">
+                            <canvas id="revenueMonthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- ===== BIỂU ĐỒ TRÒN ===== -->
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+
+                        <!-- Biểu đồ 1: Trạng thái đơn hàng -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;">
+                            <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">🛒 Trạng thái đơn hàng</div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">Phân bố tổng số đơn theo trạng thái</div>
+                            <div style="position:relative;height:220px;display:flex;justify-content:center;">
+                                <canvas id="orderStatusChart"></canvas>
+                            </div>
+                            <div id="orderStatusLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center;"></div>
+                        </div>
+
+                        <!-- Biểu đồ 2: Phương thức thanh toán -->
+                        <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:22px;">
+                            <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">💳 Phương thức thanh toán</div>
+                            <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:16px;">Tỷ trọng doanh thu theo hình thức thanh toán</div>
+                            <div style="position:relative;height:220px;display:flex;justify-content:center;">
+                                <canvas id="paymentMethodChart"></canvas>
+                            </div>
+                            <div id="paymentMethodLegend" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center;"></div>
+                        </div>
+
+                    </div>
+                    <!-- ===== END BIỂU ĐỒ TRÒN ===== -->
+
+                    <div class="stats-row" style="margin-bottom:20px;">
+                        <div class="stat-card">
+                            <div class="stat-label">Tổng sản phẩm</div>
+                            <div class="stat-value" id="statProducts">—</div>
+                            <div class="stat-sub">Đang kinh doanh</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Tổng khách hàng</div>
+                            <div class="stat-value" id="statCustomers">—</div>
+                            <div class="stat-sub">Đã đăng ký</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">Tổng nhân viên</div>
+                            <div class="stat-value" id="statEmployees">—</div>
+                            <div class="stat-sub">Đang làm việc</div>
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                        <div>
+                            <div
+                                style="margin-bottom:12px;font-size:.82rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">
+                                ⭐ Bán chạy nhất tuần</div>
+                            <div class="best-seller" id="bestSellerWeek">
+                                <div class="loading">Đang tải...</div>
+                            </div>
+                        </div>
+                        <div>
+                            <div
+                                style="margin-bottom:12px;font-size:.82rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px;">
+                                🏆 Bán chạy nhất tháng</div>
+                            <div class="best-seller" id="bestSellerMonth">
+                                <div class="loading">Đang tải...</div>
+                            </div>
+                        </div>
+                    </div>
+

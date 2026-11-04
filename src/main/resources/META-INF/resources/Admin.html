@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SooCool — Quản Lý Cửa Hàng</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/admin/dashboard/dashboard.css">
+    <link rel="stylesheet" href="/admin/products/products.css">
+    <link rel="stylesheet" href="/admin/categories/categories.css">
+    <link rel="stylesheet" href="/admin/employees/employees.css">
+    <link rel="stylesheet" href="/admin/customers/customers.css">
+    <link rel="stylesheet" href="/admin/suppliers/suppliers.css">
+    <link rel="stylesheet" href="/admin/promotions/promotions.css">
+    <link rel="stylesheet" href="/admin/invoice/invoice.css">
+    <link rel="stylesheet" href="/admin/search/search.css">
+    <link rel="stylesheet" href="/admin/warehouse/warehouse.css">
+    <link rel="stylesheet" href="/admin/returns/returns.css">
+    <link rel="stylesheet" href="/admin/leaderboard/leaderboard.css">
+    <link rel="stylesheet" href="/admin/accounts/accounts.css">
+    <link rel="stylesheet" href="/admin/banner/banner.css">
+    <script src="/js/component-loader.js"></script>
+</head>
+
+<body>
+
+    <!-- ===== LOGIN ===== -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="login-brand" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 40 40" fill="none">
+                    <rect x="1" y="1" width="38" height="38" rx="13" fill="#111"/>
+                    <path d="M9 14 Q14.5 10 20 14 Q25.5 18 31 14" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M9 20 Q14.5 16 20 20 Q25.5 24 31 20" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M9 26 Q14.5 22 20 26 Q25.5 30 31 26" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+                <h1 style="margin: 0; font-size: 1.6rem; letter-spacing: 2px;">SooCool</h1>
+                <p style="margin: 0;">HỆ THỐNG QUẢN LÝ CỬA HÀNG</p>
+            </div>
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="loginUser" placeholder="Nhập tài khoản..." autocomplete="username" />
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="loginPass" placeholder="Nhập mật khẩu..." autocomplete="current-password" />
+                <span class="toggle-pw" onclick="togglePw()">👁</span>
+            </div>
+            <button class="btn-login" onclick="doLogin()">ĐĂNG NHẬP</button>
+            <div class="login-error" id="loginError"></div>
+        </div>
+    </div>
+
+    <!-- ===== APP ===== -->
+    <div id="appScreen">
+        <div class="layout">
+            <!-- SIDEBAR -->
+            <div class="sidebar">
+                <div class="sidebar-brand">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 40 40" fill="none" style="flex-shrink: 0;">
+                            <rect x="1" y="1" width="38" height="38" rx="13" fill="#111"/>
+                            <path d="M9 14 Q14.5 10 20 14 Q25.5 18 31 14" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                            <path d="M9 20 Q14.5 16 20 20 Q25.5 24 31 20" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                            <path d="M9 26 Q14.5 22 20 26 Q25.5 30 31 26" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <h2 style="line-height: 1; margin: 0 0 2px 0; font-size: 1.2rem; font-weight: 800; letter-spacing: 1px;">SooCool</h2>
+                            <p style="margin: 0; font-size: 0.68rem; letter-spacing: 0.5px;">QUẢN LÝ CỬA HÀNG</p>
+                        </div>
+                    </div>
+                    <a href="/" style="display: inline-block; font-size: 0.75rem; color: var(--gold); text-decoration: none; font-weight: bold; border: 1px solid var(--gold); padding: 2px 8px; border-radius: 4px;">VỀ CỬA HÀNG</a>
+                </div>
+                <nav class="sidebar-nav">
+                    <div class="nav-group">
+                        <div class="nav-item active" onclick="showPage('dashboard')">
+                            <i class="bi bi-house-fill icon" style="color:#4A90E2"></i> Trang chủ
+                        </div>
+                    </div>
+                    <div class="nav-group">
+                        <div class="nav-group-title">Danh mục</div>
+                        <div class="nav-item" onclick="showPage('products')"><i class="bi bi-bag-fill icon" style="color:#A855F7"></i> Sản phẩm</div>
+                        <div class="nav-item" onclick="showPage('categories')"><i class="bi bi-grid-fill icon" style="color:#10B981"></i> Danh mục</div>
+                        <div class="nav-item" id="nav-employees" onclick="showPage('employees')"><i class="bi bi-person-fill icon" style="color:#3B82F6"></i> Nhân viên</div>
+                        <div class="nav-item" onclick="showPage('customers')"><i class="bi bi-people-fill icon" style="color:#F97316"></i> Khách hàng</div>
+                        <div class="nav-item" id="nav-suppliers" onclick="showPage('suppliers')"><i class="bi bi-building-fill icon" style="color:#64748B"></i> Nhà cung cấp</div>
+                        <div class="nav-item" id="nav-promotions" onclick="showPage('promotions')"><i class="bi bi-tag-fill icon" style="color:#EF4444"></i> Khuyến mãi</div>
+                        <div class="nav-item" id="nav-banner" onclick="showPage('banner')"><i class="bi bi-image-fill icon" style="color:#0068FF"></i> Banner & Slide</div>
+                    </div>
+                    <div class="nav-group">
+                        <div class="nav-group-title">Giao dịch</div>
+                        <div class="nav-item" id="nav-search" onclick="showPage('search')"><i class="bi bi-receipt-cutoff icon" style="color:#22C55E"></i> Hóa đơn</div>
+                        <div class="nav-item" onclick="showPage('returns')"><i class="bi bi-arrow-return-left icon" style="color:#F59E0B"></i> Trả hàng</div>
+                    </div>
+                    <div class="nav-group">
+                        <div class="nav-group-title">Báo cáo</div>
+                        <div class="nav-item" onclick="showPage('leaderboard')"><i class="bi bi-trophy-fill icon" style="color:#EAB308"></i> Xếp hạng</div>
+                    </div>
+                    <div class="nav-group" id="nav-admin-group">
+                        <div class="nav-group-title">Hệ thống</div>
+                        <div class="nav-item" onclick="showPage('accounts')"><i class="bi bi-key-fill icon" style="color:#8B5CF6"></i> Tài khoản</div>
+                    </div>
+                    <div class="nav-group" id="nav-warehouse-group">
+                        <div class="nav-group-title">Quản lý kho</div>
+                        <div class="nav-item" onclick="showPage('warehouse')"><i class="bi bi-box-seam-fill icon" style="color:#D97706"></i> Kho hàng</div>
+                    </div>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="user-info">
+                        <div class="avatar" id="userAvatar">A</div>
+                        <div>
+                            <div class="name" id="userName">Admin</div>
+                            <div class="role" id="userRole">Quản lý</div>
+                        </div>
+                    </div>
+                    <button class="btn-logout" onclick="doLogout()">Đăng xuất</button>
+                </div>
+            </div>
+
+            <!-- MAIN -->
+            <div class="main-content">
+                <div class="topbar">
+                    <h3 id="pageTitle">Trang chủ</h3>
+                    <div class="topbar-actions">
+                        <span id="currentTime" style="color:var(--text-muted);font-size:.82rem"></span>
+                    </div>
+                </div>
+
+                <!-- DASHBOARD -->
+                <div class="page active" id="page-dashboard" data-include="/admin/dashboard/dashboard.html">
+                    <!-- dashboard component -->
+</div>
+
+                <!-- PRODUCTS -->
+                <div class="page" id="page-products" data-include="/admin/products/products.html">
+                    <!-- products component -->
+</div>
+
+                <!-- CATEGORIES -->
+                <div class="page" id="page-categories" data-include="/admin/categories/categories.html">
+                    <!-- categories component -->
+</div>
+
+                <!-- EMPLOYEES -->
+                <div class="page" id="page-employees" data-include="/admin/employees/employees.html">
+                    <!-- employees component -->
+</div>
+
+                <!-- CUSTOMERS -->
+                <div class="page" id="page-customers" data-include="/admin/customers/customers.html">
+                    <!-- customers component -->
+</div>
+
+                <!-- SUPPLIERS -->
+                <div class="page" id="page-suppliers" data-include="/admin/suppliers/suppliers.html">
+                    <!-- suppliers component -->
+</div>
+
+                <!-- PROMOTIONS -->
+                <div class="page" id="page-promotions" data-include="/admin/promotions/promotions.html">
+                    <!-- promotions component -->
+</div>
+
+                <!-- BANNER -->
+                <div class="page" id="page-banner" data-include="/admin/banner/banner.html">
+                    <!-- banner component -->
+</div>
+
+                <!-- INVOICE (POS) -->
+                <div class="page" id="page-invoice" data-include="/admin/invoice/invoice.html">
+                    <!-- invoice component -->
+</div>
+
+                <!-- Variant Select Modal -->
+                <div class="modal-overlay" id="variantSelectModal">
+                    <div class="modal" style="max-width:500px">
+                        <div class="modal-header">
+                            <h3>Chọn mẫu sản phẩm</h3>
+                            <button class="modal-close" onclick="closeModal('variantSelectModal')">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <div id="variantModalContent" class="variant-modal-body">
+                                <!-- Variants will be rendered here -->
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-outline" onclick="closeModal('variantSelectModal')">Hủy</button>
+                            <button class="btn btn-primary" id="btnConfirmVariant">Thêm vào giỏ</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Checkout Modal -->
+                <div class="modal-overlay" id="checkoutModal">
+                    <div class="modal" style="max-width:500px">
+                        <div class="modal-header">
+                            <h3>Thông tin thanh toán</h3>
+                            <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="form-field" style="margin-bottom:12px">
+                                <label style="font-size:0.75rem; text-transform:uppercase; font-weight:600">Khách hàng có sẵn (Tùy chọn)</label>
+                                <select id="invCustomer" onchange="autoFillCustomer()" style="width:100%; padding:10px; border:1px solid var(--border); background:var(--surface2)"></select>
+                                <div id="customerLoyaltyInfo" style="margin-top: 5px; font-size: 0.75rem; display: none;"></div>
+                            </div>
+                            <div class="form-field" style="margin-bottom:12px">
+                                <label style="font-size:0.75rem; text-transform:uppercase; font-weight:600">Họ và tên khách hàng *</label>
+                                <input type="text" id="invCustomerName" placeholder="Tên khách hàng..." style="width:100%; padding:10px; border:1px solid var(--border); background:var(--surface2)">
+                            </div>
+                            <div class="form-field" style="margin-bottom:12px">
+                                <label style="font-size:0.75rem; text-transform:uppercase; font-weight:600">Số điện thoại *</label>
+                                <input type="tel" id="invCustomerPhone" placeholder="Số điện thoại..." style="width:100%; padding:10px; border:1px solid var(--border); background:var(--surface2)">
+                            </div>
+                            <div class="form-field" style="margin-top:10px">
+                                <label style="font-size:0.75rem; text-transform:uppercase; font-weight:600">Nhân viên phụ trách</label>
+                                <select id="invEmployee" style="width:100%; padding:10px; border:1px solid var(--border); background:var(--surface2)"></select>
+                            </div>
+                        </div>
+                        <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center;">
+                            <div style="font-size: 1.2rem; font-weight: 700; color: var(--gold);" id="checkoutModalTotal">0 ₫</div>
+                            <div style="display:flex; gap:10px;">
+                                <button class="btn btn-outline" onclick="closeModal('checkoutModal')">Hủy</button>
+                                <button class="btn btn-primary" onclick="createInvoice()">TẠO HÓA ĐƠN</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEARCH -->
+                <div class="page" id="page-search" data-include="/admin/search/search.html">
+                    <!-- search component -->
+</div>
+
+                <!-- WAREHOUSE -->
+                <div class="page" id="page-warehouse" data-include="/admin/warehouse/warehouse.html">
+                    <!-- warehouse component -->
+</div>
+
+                <!-- RETURNS -->
+                <div class="page" id="page-returns" data-include="/admin/returns/returns.html">
+                    <!-- returns component -->
+</div>
+
+                <!-- LEADERBOARD -->
+                <div class="page" id="page-leaderboard" data-include="/admin/leaderboard/leaderboard.html">
+                    <!-- leaderboard component -->
+</div>
+
+                <!-- ACCOUNTS -->
+                <div class="page" id="page-accounts" data-include="/admin/accounts/accounts.html">
+                    <!-- accounts component -->
+</div>
+
+            </div><!-- end main-content -->
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Banner Image Modal -->
+    <div class="modal-overlay" id="bannerImgModal">
+        <div class="modal" style="max-width:520px;">
+            <div class="modal-header">
+                <h3 id="bannerImgModalTitle">Đổi ảnh slide</h3>
+                <button class="modal-close" onclick="closeBannerImgModal()">✕</button>
+            </div>
+            <div class="modal-body" style="padding:24px;">
+                <div style="margin-bottom:18px;">
+                    <label style="font-weight:600; font-size:0.88rem; margin-bottom:6px; display:block;">🔗 Cách 1: Nhập URL ảnh trực tiếp</label>
+                    <input type="text" id="bannerUrlInput" placeholder="https://images.unsplash.com/photo-..." 
+                        style="width:100%; padding:10px 14px; border:1.5px solid var(--border); border-radius:8px; font-size:0.9rem; box-sizing:border-box;"
+                        oninput="previewBannerUrl()">
+                    <div id="bannerUrlPreview" style="margin-top:12px; display:none; border-radius:10px; overflow:hidden; max-height:200px;">
+                        <img id="bannerUrlPreviewImg" src="" alt="Preview" style="width:100%; height:200px; object-fit:cover; display:block;">
+                    </div>
+                </div>
+                <div style="text-align:center; color:var(--text-muted); margin:16px 0; font-size:0.85rem; font-weight:600;">— HOẶC —</div>
+                <div>
+                    <label style="font-weight:600; font-size:0.88rem; margin-bottom:8px; display:block;">📁 Cách 2: Tải ảnh từ máy tính</label>
+                    <label class="banner-upload-zone" for="bannerFileInput">
+                        <i class="bi bi-cloud-upload" style="font-size:2rem; color:#4A90E2; margin-bottom:8px; display:block;"></i>
+                        <span style="font-size:0.9rem; color:var(--text-muted);">Nhấn để chọn ảnh từ máy</span>
+                        <span style="font-size:0.78rem; color:#94a3b8; margin-top:4px; display:block;">JPG, PNG, WebP — tối đa 5MB</span>
+                    </label>
+                    <input type="file" id="bannerFileInput" accept="image/*" style="display:none;" onchange="handleBannerFile(this)">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeBannerImgModal()">Hủy</button>
+                <button class="btn btn-primary" onclick="applyBannerImage()">Áp dụng ảnh</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="productModalTitle">Thêm sản phẩm</h3>
+                <button class="modal-close" onclick="closeModal('productModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="productId" />
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Tên sản phẩm *</label>
+                        <input type="text" id="pName" placeholder="Tên sản phẩm..." />
+                    </div>
+                    <div class="form-field">
+                        <label>Danh mục</label>
+                        <select id="pCategory"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Giá bán (₫) *</label>
+                        <input type="number" id="pPrice" placeholder="0" min="0" />
+                    </div>
+                    <div class="form-field">
+                        <label>Tồn kho *</label>
+                        <input type="number" id="pStock" placeholder="0" min="0" />
+                    </div>
+                </div>
+                <div style="margin-bottom:16px">
+                    <label style="display:block; font-size:.78rem; color:var(--text-muted); margin-bottom:8px; text-transform:uppercase; letter-spacing:.5px;">Hình ảnh sản phẩm * (2 cách: Tải từ máy tính HOẶC Dán URL)</label>
+                    
+                    <!-- Preview and Upload Box -->
+                    <div id="productImagesContainer" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:10px;">
+                        <!-- Upload trigger dashed box (Cách 1) -->
+                        <div id="btnUploadImageTrigger" onclick="document.getElementById('pFileInput').click()"
+                             style="width:90px; height:90px; border:2px dashed var(--border); border-radius:8px; background:var(--surface2); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:0.2s; flex-shrink:0;"
+                             title="Cách 1: Nhấn để chọn ảnh từ máy tính">
+                            <span style="font-size:1.4rem;">📁</span>
+                            <span style="font-size:0.65rem; color:var(--text-muted); font-weight:600; margin-top:4px;">Tải từ máy</span>
+                        </div>
+                        <!-- Hidden input for file selection -->
+                        <input type="file" id="pFileInput" multiple accept="image/*" style="display:none" onchange="handleProductFiles(this.files)" />
+                    </div>
+
+                    <!-- Cách 2: Dán URL ảnh -->
+                    <div style="display:flex; gap:8px; align-items:center; background:var(--surface2); padding:6px 10px; border-radius:8px; border:1px solid var(--border);">
+                        <i class="bi bi-link-45deg" style="font-size:1.2rem; color:var(--text-muted);"></i>
+                        <input type="text" id="pUrlInput" placeholder="Cách 2: Dán link URL ảnh (https://...) rồi bấm Thêm URL" 
+                               style="flex:1; border:none; background:transparent; outline:none; font-size:0.83rem; color:var(--text);"
+                               onkeydown="if(event.key === 'Enter'){ event.preventDefault(); addProductImageUrl(); }" />
+                        <button type="button" class="btn btn-primary btn-sm" onclick="addProductImageUrl()" style="padding:6px 14px; font-size:0.8rem; white-space:nowrap;">
+                            <i class="bi bi-plus-lg"></i> Thêm URL
+                        </button>
+                    </div>
+                    <p style="font-size:.7rem; color:var(--text-dim); margin-top:8px;">Bệ hạ có thể dùng kết hợp cả 2 cách. Ảnh đầu tiên bên trái sẽ là ảnh đại diện chính của sản phẩm. Nhấn nút ✕ trên ảnh để xóa.</p>
+                </div>
+                <div class="form-field">
+                    <label>Mô tả</label>
+                    <textarea id="pDesc" placeholder="Mô tả sản phẩm..."></textarea>
+                </div>
+
+                <div style="margin-top:20px;border-top:1px solid var(--border);padding-top:15px">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                        <div style="font-weight:600;font-size:.85rem;color:var(--text-muted)">BIẾN THỂ (SIZE & MÀU SẮC)
+                        </div>
+                        <button class="btn btn-outline btn-sm" onclick="addVariantRow()">+ Thêm mẫu</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table style="font-size:.8rem">
+                            <thead>
+                                <tr>
+                                    <th>Size</th>
+                                    <th>Màu sắc</th>
+                                    <th>Số lượng</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="variantTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('productModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveProduct()">💾 Lưu sản phẩm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Chi tiết sản phẩm</h3>
+                <button class="modal-close" onclick="closeModal('productDetailModal')">✕</button>
+            </div>
+            <div class="modal-body" id="productDetailBody"></div>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div class="modal-overlay" id="empModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="empModalTitle">Thêm nhân viên</h3>
+                <button class="modal-close" onclick="closeModal('empModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="empId" />
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Họ tên *</label>
+                        <input type="text" id="eName" placeholder="Nguyễn Văn A" />
+                    </div>
+                    <div class="form-field">
+                        <label>Chức vụ</label>
+                        <input type="text" id="ePosition" placeholder="Nhân viên bán hàng" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Số điện thoại</label>
+                        <input type="text" id="ePhone" placeholder="09xxxxxxxx" />
+                    </div>
+                    <div class="form-field">
+                        <label>Email</label>
+                        <input type="email" id="eEmail" placeholder="email@gmail.com" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Giới tính</label>
+                        <select id="eGender">
+                            <option value="Nam">Nam</option>
+                            <option value="Nữ">Nữ</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label>Địa chỉ</label>
+                        <input type="text" id="eAddress" placeholder="Địa chỉ..." />
+                    </div>
+                </div>
+                <div style="margin: 15px 0; padding: 15px; background: rgba(201, 168, 76, 0.05); border-radius: 8px; border: 1px dashed var(--gold);">
+                    <div style="font-weight: 600; color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; text-transform: uppercase;">Tài khoản hệ thống</div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Tên đăng nhập</label>
+                            <input type="text" id="eUsername" placeholder="Username..." />
+                        </div>
+                        <div class="form-field">
+                            <label>Mật khẩu</label>
+                            <input type="password" id="ePassword" placeholder="Để trống nếu không đổi" />
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label>Quyền truy cập</label>
+                        <select id="eRole">
+                            <option value="NHAN_VIEN">Nhân viên</option>
+                            <option value="ADMIN">Quản lý (Admin)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('empModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveEmployee()">💾 Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Employee Detail Modal -->
+    <div class="modal-overlay" id="empDetailModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Thông tin nhân viên</h3>
+                <button class="modal-close" onclick="closeModal('empDetailModal')">✕</button>
+            </div>
+            <div class="modal-body" id="empDetailBody"></div>
+        </div>
+    </div>
+
+    <!-- Customer Modal -->
+    <div class="modal-overlay" id="custModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="custModalTitle">Thêm khách hàng</h3>
+                <button class="modal-close" onclick="closeModal('custModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="custId" />
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Họ tên *</label>
+                        <input type="text" id="cName" placeholder="Nguyễn Thị B" />
+                    </div>
+                    <div class="form-field">
+                        <label>Số điện thoại</label>
+                        <input type="text" id="cPhone" placeholder="09xxxxxxxx" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field">
+                        <label>Email</label>
+                        <input type="email" id="cEmail" />
+                    </div>
+                    <div class="form-field">
+                        <label>Giới tính</label>
+                        <select id="cGender">
+                            <option value="Nữ">Nữ</option>
+                            <option value="Nam">Nam</option>
+                            <option value="Khác">Khác</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-field">
+                    <label>Địa chỉ</label>
+                    <input type="text" id="cAddress" />
+                </div>
+                <div style="margin: 15px 0; padding: 15px; background: rgba(201, 168, 76, 0.05); border-radius: 8px; border: 1px dashed var(--gold);">
+                    <div style="font-weight: 600; color: var(--gold); font-size: 0.85rem; margin-bottom: 12px; text-transform: uppercase;">Tài khoản khách hàng (Tùy chọn)</div>
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label>Tên đăng nhập</label>
+                            <input type="text" id="cUsername" placeholder="Tên đăng nhập..." />
+                        </div>
+                        <div class="form-field">
+                            <label>Mật khẩu</label>
+                            <input type="password" id="cPassword" placeholder="Để trống nếu không tạo/đổi" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('custModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveCustomer()">💾 Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supplier Modal -->
+    <div class="modal-overlay" id="supplierModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Thêm nhà cung cấp</h3>
+                <button class="modal-close" onclick="closeModal('supplierModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="supplierId" />
+                <div class="form-field"><label>Tên NCC *</label><input type="text" id="sName" /></div>
+                <div class="form-row">
+                    <div class="form-field"><label>Điện thoại</label><input type="text" id="sPhone" /></div>
+                    <div class="form-field"><label>Email</label><input type="email" id="sEmail" /></div>
+                </div>
+                <div class="form-field"><label>Địa chỉ</label><input type="text" id="sAddress" /></div>
+                <div class="form-field">
+                    <label>Các sản phẩm cung cấp</label>
+                    <div class="checkbox-list" id="sProductList"></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('supplierModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveSupplier()">💾 Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Promo Modal -->
+    <div class="modal-overlay" id="promoModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Thêm khuyến mãi</h3>
+                <button class="modal-close" onclick="closeModal('promoModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="promoId" />
+                <div class="form-field"><label>Tên khuyến mãi *</label><input type="text" id="promoName" /></div>
+                <div class="form-row">
+                    <div class="form-field"><label>Mức giảm (%)</label><input type="number" id="promoDiscount" /></div>
+                    <div class="form-field">
+                        <label>Sản phẩm áp dụng</label>
+                        <select id="promoProduct"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-field"><label>Từ ngày</label><input type="date" id="promoStart" /></div>
+                    <div class="form-field"><label>Đến ngày</label><input type="date" id="promoEnd" /></div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('promoModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="savePromo()">💾 Lưu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal" style="max-width: 500px;">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Thêm danh mục</h3>
+                <button class="modal-close" onclick="closeModal('categoryModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="categoryId" />
+                <div class="form-field">
+                    <label>Tên danh mục *</label>
+                    <input type="text" id="categoryName" placeholder="Ví dụ: Áo thun, Quần jean..." />
+                </div>
+                <div class="form-field">
+                    <label>Mô tả danh mục</label>
+                    <textarea id="categoryDesc" placeholder="Mô tả ngắn gọn về danh mục..." style="width: 100%; min-height: 80px; padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); resize: vertical;"></textarea>
+                </div>
+                <div class="form-field" style="margin-top: 12px;">
+                    <label>Hình ảnh danh mục (Tải từ máy hoặc dán URL)</label>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <input type="text" id="categoryImageUrl" placeholder="Đường dẫn ảnh (URL hoặc /uploads/...)" style="flex:1;" oninput="updateCatPreview(this.value)" />
+                        <button class="btn btn-outline" type="button" onclick="document.getElementById('catFileInput').click()">📁 Chọn ảnh</button>
+                        <input type="file" id="catFileInput" accept="image/*" style="display:none;" onchange="handleCatImageUpload(this.files)" />
+                    </div>
+                    <div id="catImagePreviewContainer" style="margin-top:10px; display:none; align-items:center; gap:10px;">
+                        <img id="catImagePreview" src="" style="width:70px; height:90px; border-radius:8px; border:1px solid var(--border); object-fit:cover;" />
+                        <span style="font-size:0.75rem; color:var(--text-muted);">Xem trước ảnh danh mục</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('categoryModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveCategory()">💾 Lưu danh mục</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice Receipt Modal -->
+    <div class="modal-overlay" id="receiptModal">
+        <div class="modal" style="max-width:500px;background:#fff;color:#000">
+            <div id="receiptContent" style="padding:10px"></div>
+            <div class="modal-footer" style="background:#f9f9f9">
+                <button class="btn btn-outline" onclick="closeModal('receiptModal')">Đóng</button>
+                <button class="btn btn-primary" onclick="window.print()">🖨️ In hóa đơn</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Return Modal -->
+    <div class="modal-overlay" id="returnModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Phiếu trả hàng mới</h3>
+                <button class="modal-close" onclick="closeModal('returnModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-field">
+                    <label>Hóa đơn mua hàng (Mã HD) *</label>
+                    <input type="text" id="retInvoiceCode" placeholder="Nhập mã hóa đơn..." onchange="lookupInvoiceForReturn(this.value)" />
+                </div>
+                <div id="retInvoiceInfo" style="margin-bottom:15px; font-size:0.85rem; color:var(--text-muted); display:none">
+                    <p>Khách hàng: <b id="retCustomerName">...</b></p>
+                    <p>Ngày mua: <span id="retInvoiceDate">...</span></p>
+                </div>
+                <div class="table-wrap" id="retItemsTableWrap" style="display:none; margin-bottom:15px">
+                    <table style="font-size:0.8rem">
+                        <thead>
+                            <tr>
+                                <th>Sản phẩm</th>
+                                <th>SL mua</th>
+                                <th>SL trả</th>
+                                <th>Hoàn tiền</th>
+                            </tr>
+                        </thead>
+                        <tbody id="retItemsTable"></tbody>
+                    </table>
+                </div>
+                <div class="form-field">
+                    <label>Lý do trả hàng *</label>
+                    <textarea id="retReason" placeholder="Lý do..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-outline" onclick="closeModal('returnModal')">Hủy</button>
+                    <button class="btn btn-primary" onclick="saveReturn()">✅ Gửi yêu cầu</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Browse Modal (for Invoice) -->
+    <div class="modal-overlay" id="productBrowseModal">
+        <div class="modal" style="max-width:800px">
+            <div class="modal-header">
+                <h3>Chọn sản phẩm</h3>
+                <button class="modal-close" onclick="closeModal('productBrowseModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="search-box" style="margin-bottom:15px">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Tìm tên sản phẩm..." oninput="filterBrowseProducts(this.value)" />
+                </div>
+                <div class="table-wrap" style="max-height:400px;overflow-y:auto">
+                    <table style="font-size:.85rem">
+                        <thead>
+                            <tr>
+                                <th>Ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Giá bán</th>
+                                <th>Tồn kho</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="browseProductTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notif" id="notif"></div>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>

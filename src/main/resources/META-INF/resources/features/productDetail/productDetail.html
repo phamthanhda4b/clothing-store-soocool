@@ -1,0 +1,50 @@
+<!-- Product Detail Page -->
+<div id="productDetailPage" style="display:none; background: var(--bg); min-height: 100vh; padding-bottom: 60px;">
+    <div class="container" style="padding-top:40px">
+        <a href="#" onclick="closeProductDetail(); return false;" style="text-decoration:none; color:var(--gold); font-weight:600">← Quay lại cửa hàng</a>
+    </div>
+    
+    <div class="checkout-container" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; padding-top: 20px;">
+        <div class="checkout-column" style="flex: 1 1 500px; display: block; overflow: visible;">
+            <div class="pd-img-wrapper">
+                <button class="pd-img-nav pd-img-prev" id="pdPrevBtn" onclick="prevProductImg()" title="Ảnh trước">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <img id="pdImg" src="" class="pd-img" style="width:100%; border-radius: 8px; object-fit: contain; max-height: 600px; background: var(--surface-alt);" onerror="if (this.src && !this.src.includes('unsplash.com')) { this.src = 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000'; }">
+                <button class="pd-img-nav pd-img-next" id="pdNextBtn" onclick="nextProductImg()" title="Ảnh tiếp theo">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+            <div id="pdThumbnails" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; margin-bottom:12px;"></div>
+            <div style="margin-top: 30px;">
+                <h3 class="checkout-title">Mô tả sản phẩm</h3>
+                <div class="pd-desc" id="pdDesc" style="margin-top: 15px; color: var(--text); font-size: 1rem; line-height: 1.8;"></div>
+            </div>
+        </div>
+        <div class="checkout-column" style="flex: 1 1 350px; position: sticky; top: 100px;">
+            <div class="category" id="pdCat"></div>
+            <h2 class="pd-name" id="pdName" style="margin-bottom: 15px;"></h2>
+            <div class="pd-price" id="pdPrice" style="margin-bottom: 25px;"></div>
+            
+            <div class="pd-variant-group" id="pdSizesGroup">
+                <span class="pd-variant-title">Size</span>
+                <div class="pd-options" id="pdSizes"></div>
+            </div>
+            
+            <div class="pd-variant-group" id="pdColorsGroup">
+                <span class="pd-variant-title">Màu sắc</span>
+                <div class="pd-options" id="pdColors"></div>
+            </div>
+
+            <div style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px;" id="pdStock"></div>
+
+            <div class="pd-actions" style="display:flex; flex-direction: column; gap:15px; margin-top: 20px;">
+                <div style="display: flex; gap: 15px;">
+                    <button class="pd-btn-cart" onclick="addCurrentToWishlist()" style="background:none; border:1px solid #e74c3c; color:#e74c3c; flex: 1;">Thích ♥</button>
+                    <button class="pd-btn-cart" onclick="addCurrentToCart()" style="flex: 2;">Thêm vào giỏ</button>
+                </div>
+                <button class="pd-btn-buy" onclick="buyNow()" style="width: 100%;">Mua ngay</button>
+            </div>
+        </div>
+    </div>
+</div>

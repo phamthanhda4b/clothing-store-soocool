@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SooCool — Online Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/index-main.css">
+    <link rel="stylesheet" href="/features/auth/auth.css">
+    <link rel="stylesheet" href="/features/productDetail/productDetail.css">
+    <link rel="stylesheet" href="/features/hero/hero.css">
+    <link rel="stylesheet" href="/features/categoryShowcase/categoryShowcase.css">
+    <link rel="stylesheet" href="/features/products/products.css">
+    <link rel="stylesheet" href="/features/checkout/checkout.css">
+    <script src="/js/component-loader.js"></script>
+    <link rel="stylesheet" href="/features/cart/cart.css">
+    <link rel="stylesheet" href="/features/history/history.css">
+</head>
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <header>
+        <nav>
+            <div class="logo" style="display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;" onclick="location.reload()">
+                <!-- Logo: 3 làn sóng mềm trong hình vuông bo góc -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+                    <rect x="1" y="1" width="38" height="38" rx="13" fill="#111"/>
+                    <path d="M9 14 Q14.5 10 20 14 Q25.5 18 31 14" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M9 20 Q14.5 16 20 20 Q25.5 24 31 20" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                    <path d="M9 26 Q14.5 22 20 26 Q25.5 30 31 26" stroke="white" stroke-width="2.3" stroke-linecap="round"/>
+                </svg>
+                <h1 style="line-height:1; margin:0; font-size:0.95rem; font-weight:800; letter-spacing:3.5px; text-transform:uppercase; color:#111;">SooCool</h1>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active" id="navHomeLink" onclick="setActiveNav('home', event)">TRANG CHỦ</a>
+                <div class="nav-dropdown">
+                    <a href="#products" class="nav-dropdown-trigger" id="navProductsLink" style="display: inline-flex; align-items: center; gap: 4px;" onclick="setActiveNav('products', event)">SẢN PHẨM <i class="bi bi-chevron-down" style="font-size: 0.7rem; margin-left: 2px;"></i></a>
+                    <div class="nav-dropdown-menu" id="headerCategoryDropdown">
+                        <div class="nav-dropdown-header">DANH MỤC SẢN PHẨM</div>
+                        <a href="#products" onclick="selectCoolmateCategory('all')"><i class="bi bi-grid-fill" style="color:var(--gold);"></i> Tất cả sản phẩm</a>
+                        <div class="nav-dropdown-divider"></div>
+                        <div id="headerCategoriesList">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+                <a href="/orders.html" id="historyLink">ĐƠN HÀNG CỦA BẠN</a>
+                <a href="/Admin.html" id="adminLink" style="font-weight: 700; display: none;">QUẢN TRỊ</a>
+            </div>
+            <div class="header-actions">
+                <div style="display:flex; align-items:center;">
+                    <input type="text" id="searchInput" autocomplete="off" name="search_product_query" placeholder="Tìm kiếm sản phẩm..." style="padding: 8px 18px; border-radius: 20px; border: 1px solid var(--border); outline: none; width: 220px; font-size: 0.85rem;" oninput="applyFilters()">
+                </div>
+                <div id="userActions" style="display: flex; gap: 12px; align-items: center;">
+                    <button class="filter-btn" onclick="openAuthModal('login')" id="loginBtn">Đăng nhập</button>
+                    <button class="filter-btn" onclick="openAuthModal('register')" id="registerBtn">Đăng ký</button>
+                </div>
+                <div id="userInfo" style="display: none; align-items: center; gap: 12px;">
+                    <span id="welcomeMsg" style="font-size: 0.9rem; font-weight: 500;"></span>
+                    <button class="filter-btn" onclick="doLogout()" style="padding: 6px 14px; font-size: 0.8rem; text-transform: uppercase;">ĐĂNG XUẤT</button>
+                </div>
+                <div class="cart-trigger" onclick="toggleWishlist()" title="Yêu thích">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="cart-count" id="wishlistCount" style="background:#e74c3c;">0</span>
+                </div>
+                <div class="cart-trigger" onclick="toggleCart()" title="Giỏ hàng">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div style="width: 1px; height: 24px; background: var(--border); margin: 0 4px;"></div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="page-wrapper">
+
+    <!-- auth component -->
+    <div data-include="/features/auth/auth.html"></div>
+    
+    <!-- productDetail component -->
+    <div data-include="/features/productDetail/productDetail.html"></div>
+    <main id="storeFront">
+        <div data-include="/features/hero/hero.html"></div>
+        <div data-include="/features/categoryShowcase/categoryShowcase.html"></div>
+        <div data-include="/features/products/products.html"></div>
+    </main>
+
+    <!-- Checkout Page (Initially Hidden) -->
+    
+    <!-- checkout component -->
+    <div data-include="/features/checkout/checkout.html"></div>
+    
+    <!-- cart component -->
+    <div data-include="/features/cart/cart.html"></div>
+    
+    <!-- history component -->
+    <div data-include="/features/history/history.html"></div>
+    <footer class="modern-footer">
+        <div class="footer-top">
+            <div class="ft-left">
+                <h3>SooCool lắng nghe bạn!</h3>
+                <p>Chúng tôi luôn trân trọng và mong đợi nhận được mọi ý kiến đóng góp từ khách hàng để có thể nâng cấp trải nghiệm dịch vụ và sản phẩm tốt hơn nữa.</p>
+                <button class="btn-feedback">ĐÓNG GÓP Ý KIẾN &nbsp;<i class="bi bi-arrow-right"></i></button>
+            </div>
+            <div class="ft-right">
+                <div class="ft-contact">
+                    <div class="contact-item">
+                        <i class="bi bi-telephone-fill"></i>
+                        <div>
+                            <span>Hotline</span>
+                            <strong>0368.287.248</strong>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="bi bi-envelope-fill"></i>
+                        <div>
+                            <span>Email</span>
+                            <strong>support@vintfashion.vn</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="ft-socials">
+                    <a href="#"><i class="bi bi-facebook"></i></a>
+                    <a href="#"><i class="bi bi-chat-dots-fill"></i></a>
+                    <a href="#"><i class="bi bi-tiktok"></i></a>
+                    <a href="#"><i class="bi bi-instagram"></i></a>
+                    <a href="#"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-divider"></div>
+    
+        <div class="footer-bottom">
+            <div class="ft-col">
+                <h4>VINTCLUB</h4>
+                <ul>
+                    <li><a href="#">Tài khoản VintClub</a></li>
+                    <li><a href="#">Đăng ký thành viên</a></li>
+                    <li><a href="#">Ưu đãi & Đặc quyền</a></li>
+                </ul>
+                <h4 style="margin-top: 20px;">TÀI LIỆU - TUYỂN DỤNG</h4>
+                <ul>
+                    <li><a href="#">Tuyển dụng</a></li>
+                    <li><a href="#">Đăng ký bản quyền</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4>CHÍNH SÁCH</h4>
+                <ul>
+                    <li><a href="#">Chính sách đổi trả tại cửa hàng</a></li>
+                    <li><a href="#">Chính sách đổi trả 60 ngày online</a></li>
+                    <li><a href="#">Chính sách khuyến mãi</a></li>
+                    <li><a href="#">Chính sách bảo mật</a></li>
+                    <li><a href="#">Chính sách giao hàng</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4>CHĂM SÓC KHÁCH HÀNG</h4>
+                <ul>
+                    <li><a href="#">Trải nghiệm mua sắm 100% hài lòng</a></li>
+                    <li><a href="#">Hỏi đáp - FAQs</a></li>
+                </ul>
+                <h4 style="margin-top: 20px;">KHÁM PHÁ</h4>
+                <ul>
+                    <li><a href="#">SooCool Threads</a></li>
+                    <li><a href="#">Hướng dẫn chọn size</a></li>
+                </ul>
+            </div>
+            <div class="ft-col">
+                <h4>VỀ VINTFASHION</h4>
+                <ul>
+                    <li><a href="#">Quy tắc ứng xử của VintFashion</a></li>
+                    <li><a href="#">VintFashion 101</a></li>
+                    <li><a href="#">Câu chuyện về VintFashion</a></li>
+                    <li><a href="#">Nhà máy</a></li>
+                    <li><a href="#">Care & Share</a></li>
+                </ul>
+            </div>
+            <div class="ft-col ft-col-address">
+                <h4>ĐỊA CHỈ LIÊN HỆ</h4>
+                <div class="address-item">
+                    <p><u>Cửa hàng:</u> Tầng 1, Lotte Center, 54 Liễu Giai, Ba Đình, Hà Nội</p>
+                </div>
+                <div class="address-item">
+                    <p><u>Văn phòng:</u> Tầng 12, Tòa nhà VintGroup, Quận Nam Từ Liêm, Hà Nội, Việt Nam</p>
+                </div>
+                <div class="address-item">
+                    <p><u>Trung tâm vận hành:</u> Lô C8, KCN Lại Yên, Xã Lại Yên, Huyện Hoài Đức, Thành phố Hà Nội</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    </div><!-- /.page-wrapper -->
+
+    <div id="notif" class="notif"></div>
+
+    <script type="module" src="/js/index-client.js"></script>
+
+    <!-- Floating Contact Button (Expandable Widget) -->
+    <link rel="stylesheet" href="/css/index-components.css">
+
+    <!-- Back to Top Button (Bottom Left) -->
+    <button class="back-to-top-btn" id="backToTopBtn" onclick="scrollToTop()" title="Lên đầu trang" aria-label="Lên đầu trang">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+        <span class="back-to-top-tooltip">Lên đầu trang</span>
+    </button>
+    
+    <div class="contact-widget-container">
+        <!-- Main Button with custom messenger-like chat icon -->
+        <div class="contact-main-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+        </div>
+
+        <!-- Sub contact buttons stacked vertically -->
+        <div class="contact-sub-buttons">
+            <!-- Phone Hotline -->
+            <a class="contact-sub-btn btn-phone" href="tel:0368287248">
+                <span class="contact-tooltip">Hotline: 0368.287.248</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+            </a>
+
+            <!-- Zalo Contact -->
+            <a class="contact-sub-btn btn-zalo" href="https://zalo.me/0368287248" target="_blank" rel="noopener noreferrer">
+                <span class="contact-tooltip">Nhắn tin Zalo</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+            </a>
+
+            <!-- Facebook Profile -->
+            <a class="contact-sub-btn btn-facebook" href="https://www.facebook.com/thanh.pham.612480" target="_blank" rel="noopener noreferrer">
+                <span class="contact-tooltip">Liên hệ Facebook</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="fill: white;"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

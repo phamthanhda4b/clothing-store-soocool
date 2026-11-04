@@ -1,0 +1,535 @@
+﻿{
+    "value":  [
+                  {
+                      "id":  1,
+                      "name":  "Áo thun basic trắng",
+                      "price":  150000.00,
+                      "stock":  1029,
+                      "imageUrls":  [
+                                        "https://aothun24h.vn/UserFile/Products/2024_08_26_20_54_48_62.jpg",
+                                        "/uploads/b9d883e5-9e9a-47d1-8157-8ee978a9ddb5.webp",
+                                        "/uploads/43c9ed2a-29e6-4749-8b71-52221747dad7.webp"
+                                    ],
+                      "imageUrl":  "https://aothun24h.vn/UserFile/Products/2024_08_26_20_54_48_62.jpg",
+                      "description":  "Áo thun cotton 100%",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  {
+                                       "id":  1,
+                                       "name":  "Julido"
+                                   },
+                      "variants":  [
+                                       {
+                                           "id":  13,
+                                           "size":  "S",
+                                           "color":  "Đen",
+                                           "stock":  989
+                                       },
+                                       {
+                                           "id":  27,
+                                           "size":  "M",
+                                           "color":  "Trắng",
+                                           "stock":  15
+                                       },
+                                       {
+                                           "id":  28,
+                                           "size":  "L",
+                                           "color":  "Đen",
+                                           "stock":  17
+                                       },
+                                       {
+                                           "id":  32,
+                                           "size":  "XL",
+                                           "color":  "Đen",
+                                           "stock":  8
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  2,
+                      "name":  "Quần jean slim fit",
+                      "price":  350000.00,
+                      "stock":  113,
+                      "imageUrls":  [
+                                        "https://thoitrangbigsize.vn/wp-content/uploads/2025/04/%E8%AF%A6%E6%83%85-10-11.jpg",
+                                        "/uploads/7c18c6a0-3acd-4fdf-af4e-31da8b6d7f5e.webp",
+                                        "/uploads/e2ebafa6-c26f-42cd-af40-7953e6eb2b21.png"
+                                    ],
+                      "imageUrl":  "https://thoitrangbigsize.vn/wp-content/uploads/2025/04/%E8%AF%A6%E6%83%85-10-11.jpg",
+                      "description":  "Quần jean co giãn",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  2,
+                                       "name":  "Quần"
+                                   },
+                      "supplier":  {
+                                       "id":  1,
+                                       "name":  "Julido"
+                                   },
+                      "variants":  [
+                                       {
+                                           "id":  16,
+                                           "size":  "S",
+                                           "color":  "Đen",
+                                           "stock":  102
+                                       },
+                                       {
+                                           "id":  17,
+                                           "size":  "M",
+                                           "color":  "Đen",
+                                           "stock":  2
+                                       },
+                                       {
+                                           "id":  18,
+                                           "size":  "L",
+                                           "color":  "Đen",
+                                           "stock":  9
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  3,
+                      "name":  "Váy hoa mùa hè",
+                      "price":  250000.00,
+                      "stock":  28,
+                      "imageUrls":  [
+                                        "https://images2.thanhnien.vn/528068263637045248/2023/6/11/anh-2-1686464421305741869818.jpg",
+                                        "/uploads/ad1d8404-51df-4262-8209-dae849c18723.webp",
+                                        "/uploads/fa7f3cb5-f7ee-4d85-95ab-2d84aa792253.webp"
+                                    ],
+                      "imageUrl":  "https://images2.thanhnien.vn/528068263637045248/2023/6/11/anh-2-1686464421305741869818.jpg",
+                      "description":  "Váy xòe họa tiết hoa",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  3,
+                                       "name":  "Đồ bộ"
+                                   },
+                      "supplier":  {
+                                       "id":  1,
+                                       "name":  "Julido"
+                                   },
+                      "variants":  [
+                                       {
+                                           "id":  33,
+                                           "size":  "S",
+                                           "color":  "Hồng",
+                                           "stock":  7
+                                       },
+                                       {
+                                           "id":  34,
+                                           "size":  "M",
+                                           "color":  "Xanh",
+                                           "stock":  11
+                                       },
+                                       {
+                                           "id":  35,
+                                           "size":  "L",
+                                           "color":  "Hông",
+                                           "stock":  10
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  4,
+                      "name":  "Áo sơ mi kẻ sọc",
+                      "price":  280000.00,
+                      "stock":  156,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQqIYmLwRCBvFaslzDbiKd32PeWShqx_RZam3Q_UyoiQLVGlErFcfKTsWw8N7CCNfkAr6e1YKJfuYnNgQMpC90BiKpgZ6LNmyW9rDOd0dxhmVDl6fouOpORuCIIPrrKe6hZmiPld-z0\u0026usqp=CAc",
+                                        "/uploads/460ddd39-baa6-4f89-93ca-c68b679f5b6a.webp",
+                                        "/uploads/14e236cd-14e6-46e6-9d13-52abca993ffb.webp"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQqIYmLwRCBvFaslzDbiKd32PeWShqx_RZam3Q_UyoiQLVGlErFcfKTsWw8N7CCNfkAr6e1YKJfuYnNgQMpC90BiKpgZ6LNmyW9rDOd0dxhmVDl6fouOpORuCIIPrrKe6hZmiPld-z0\u0026usqp=CAc",
+                      "description":  "Áo sơ mi nam công sở",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  {
+                                       "id":  1,
+                                       "name":  "Julido"
+                                   },
+                      "variants":  [
+                                       {
+                                           "id":  36,
+                                           "size":  "S",
+                                           "color":  "Trắng",
+                                           "stock":  27
+                                       },
+                                       {
+                                           "id":  37,
+                                           "size":  "M",
+                                           "color":  "Trắng",
+                                           "stock":  51
+                                       },
+                                       {
+                                           "id":  38,
+                                           "size":  "L",
+                                           "color":  "Trắng",
+                                           "stock":  78
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  5,
+                      "name":  "polo",
+                      "price":  233333.00,
+                      "stock":  74,
+                      "imageUrls":  [
+                                        "/uploads/2156d98a-5ce4-4948-a6ae-5f579ebfae69.webp",
+                                        "/uploads/e8266a0d-3237-4408-a24b-f5efb9d939f0.webp"
+                                    ],
+                      "imageUrl":  "/uploads/2156d98a-5ce4-4948-a6ae-5f579ebfae69.webp",
+                      "description":  "",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  {
+                                       "id":  2,
+                                       "name":  "Teelab"
+                                   },
+                      "promotion":  {
+                                        "id":  1,
+                                        "discountPercent":  10.00
+                                    },
+                      "variants":  [
+                                       {
+                                           "id":  39,
+                                           "size":  "S",
+                                           "color":  "Đen",
+                                           "stock":  32
+                                       },
+                                       {
+                                           "id":  40,
+                                           "size":  "M",
+                                           "color":  "Đen",
+                                           "stock":  39
+                                       },
+                                       {
+                                           "id":  41,
+                                           "size":  "L",
+                                           "color":  "Nâu",
+                                           "stock":  3
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  6,
+                      "name":  "Áo khoác jean",
+                      "price":  99999.00,
+                      "stock":  146,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQfW1N74JXuu1NGl0lhFTKDvUeGiu9VMFsWbme9aLWVOjSgBORDJSv96bhN8Pp6uH2Rt-FKgeBMYxFYUDw2Yo_mjw-vL_NAjDcG697CAmdK9B_EjcgYwKUEww\u0026usqp=CAc",
+                                        "/uploads/98a01827-6432-487c-94e1-86d0141669b9.webp"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcQfW1N74JXuu1NGl0lhFTKDvUeGiu9VMFsWbme9aLWVOjSgBORDJSv96bhN8Pp6uH2Rt-FKgeBMYxFYUDw2Yo_mjw-vL_NAjDcG697CAmdK9B_EjcgYwKUEww\u0026usqp=CAc",
+                      "description":  "Áo khoác jean unisex đẹp, rẻ, bền!",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  {
+                                       "id":  2,
+                                       "name":  "Teelab"
+                                   },
+                      "variants":  [
+                                       {
+                                           "id":  42,
+                                           "size":  "S",
+                                           "color":  "Trắng",
+                                           "stock":  29
+                                       },
+                                       {
+                                           "id":  43,
+                                           "size":  "M",
+                                           "color":  "Trắng",
+                                           "stock":  93
+                                       },
+                                       {
+                                           "id":  44,
+                                           "size":  "L",
+                                           "color":  "Trắng",
+                                           "stock":  24
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  7,
+                      "name":  "Quần ống suông unisex",
+                      "price":  200000.00,
+                      "stock":  301,
+                      "imageUrls":  [
+                                        "https://file.hstatic.net/200000503583/file/quan-jean-ong-rong-nam-cardina-23.jpg_62faf34f2162411db03a529262b6013b.jpg",
+                                        "/uploads/8b8f8045-195a-4e9a-b230-bb1f8f9ae6a6.webp"
+                                    ],
+                      "imageUrl":  "https://file.hstatic.net/200000503583/file/quan-jean-ong-rong-nam-cardina-23.jpg_62faf34f2162411db03a529262b6013b.jpg",
+                      "description":  "Quần ống suông unisex nam / nữ mặc đẹp, phong cách.",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  2,
+                                       "name":  "Quần"
+                                   },
+                      "supplier":  null,
+                      "promotion":  {
+                                        "id":  2,
+                                        "discountPercent":  15.00
+                                    },
+                      "variants":  [
+                                       {
+                                           "id":  19,
+                                           "size":  "S",
+                                           "color":  "Xanh",
+                                           "stock":  100
+                                       },
+                                       {
+                                           "id":  20,
+                                           "size":  "M",
+                                           "color":  "Xanh",
+                                           "stock":  100
+                                       },
+                                       {
+                                           "id":  21,
+                                           "size":  "L",
+                                           "color":  "Xanh",
+                                           "stock":  101
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  8,
+                      "name":  "Bộ suit nam cao cấp",
+                      "price":  3500000.00,
+                      "stock":  142,
+                      "imageUrls":  [
+                                        "https://prodapi.hoaigiangshop.com/rm/file/media/public/vest-nam-trang-ve-sam-2-nut-2-768x1024/vest-nam-trang-ve-sam-2-nut-2-768x1024_630.webp",
+                                        "/uploads/579a79dd-afa6-4976-adb2-c20b6b9fbd47.webp",
+                                        "/uploads/a42b906c-9687-4d12-a70b-60201db848c8.webp"
+                                    ],
+                      "imageUrl":  "https://prodapi.hoaigiangshop.com/rm/file/media/public/vest-nam-trang-ve-sam-2-nut-2-768x1024/vest-nam-trang-ve-sam-2-nut-2-768x1024_630.webp",
+                      "description":  "Bộ trang phục suit Tây Âu cao cấp, sang trọng, phù hợp với đàn ông trưởng thành.",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  3,
+                                       "name":  "Đồ bộ"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  45,
+                                           "size":  "M",
+                                           "color":  "Trắng",
+                                           "stock":  34
+                                       },
+                                       {
+                                           "id":  46,
+                                           "size":  "L",
+                                           "color":  "Trắng",
+                                           "stock":  66
+                                       },
+                                       {
+                                           "id":  47,
+                                           "size":  "XL",
+                                           "color":  "Trắng",
+                                           "stock":  42
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  9,
+                      "name":  "Áo dài cách tân nữ",
+                      "price":  450000.00,
+                      "stock":  155,
+                      "imageUrls":  [
+                                        "https://magentavintage.vn/wp-content/uploads/2024/08/havien51-1.jpg",
+                                        "/uploads/eed55b94-54a1-4f78-af7e-e543a11ad21c.webp",
+                                        "/uploads/64d68bb5-3c89-4492-9bf9-854dd7db9a25.webp"
+                                    ],
+                      "imageUrl":  "https://magentavintage.vn/wp-content/uploads/2024/08/havien51-1.jpg",
+                      "description":  "Áo dài cách tân hiện đại, phù hợp cho dịp lễ Tết cổ truyền đang tới gần.",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  3,
+                                       "name":  "Đồ bộ"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  48,
+                                           "size":  "S",
+                                           "color":  "Hồng",
+                                           "stock":  89
+                                       },
+                                       {
+                                           "id":  49,
+                                           "size":  "M",
+                                           "color":  "Hồng",
+                                           "stock":  34
+                                       },
+                                       {
+                                           "id":  50,
+                                           "size":  "L",
+                                           "color":  "Hồng",
+                                           "stock":  32
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  10,
+                      "name":  "Áo dài cách tân cho nam",
+                      "price":  450000.00,
+                      "stock":  111,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSXTLDvr9EW0MK3FRFQCHqPkzn9CemGHZNKF9cMxIlh9nK160p3lXHpsV8NNxtVoJH4DEvXSLB17nshfOMJ3UmYY4dWs4sKcQz0Z-neUNQ2wn_2I8W9HfxC52PmA6F6T7Ip-DjWHkI\u0026usqp=CAc",
+                                        "/uploads/b7a5ac32-23fe-4a5e-a2d9-b52f9cd808c7.webp",
+                                        "/uploads/cd155431-d34f-4f59-88b7-9db0b9de6cbe.webp"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSXTLDvr9EW0MK3FRFQCHqPkzn9CemGHZNKF9cMxIlh9nK160p3lXHpsV8NNxtVoJH4DEvXSLB17nshfOMJ3UmYY4dWs4sKcQz0Z-neUNQ2wn_2I8W9HfxC52PmA6F6T7Ip-DjWHkI\u0026usqp=CAc",
+                      "description":  "Áo dài cách tân hiện đại cho nam, giữ nét cổ truyền dân tộc",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  3,
+                                       "name":  "Đồ bộ"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  51,
+                                           "size":  "M",
+                                           "color":  "Xanh",
+                                           "stock":  41
+                                       },
+                                       {
+                                           "id":  52,
+                                           "size":  "L",
+                                           "color":  "Xanh",
+                                           "stock":  36
+                                       },
+                                       {
+                                           "id":  53,
+                                           "size":  "XL",
+                                           "color":  "Xanh",
+                                           "stock":  34
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  11,
+                      "name":  "Áo khoác dạ nữ Hàn Quốc",
+                      "price":  600000.00,
+                      "stock":  155,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRqSMl5WgkWRtkM6Ab2y1S912HXC4aolnTsRynKk2w3JakIJj0das9poMOMObDHUqLMZ48ixE6XzdLS03o3-O-iPnqVehcUHJwjhMlgnTduJny3DdpUmTdojA\u0026usqp=CAc"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcRqSMl5WgkWRtkM6Ab2y1S912HXC4aolnTsRynKk2w3JakIJj0das9poMOMObDHUqLMZ48ixE6XzdLS03o3-O-iPnqVehcUHJwjhMlgnTduJny3DdpUmTdojA\u0026usqp=CAc",
+                      "description":  "Áo khoác dạ cho nữ hiện đại, phong cách Hàn Quốc",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  54,
+                                           "size":  "S",
+                                           "color":  "Kem",
+                                           "stock":  43
+                                       },
+                                       {
+                                           "id":  55,
+                                           "size":  "M",
+                                           "color":  "Kem",
+                                           "stock":  67
+                                       },
+                                       {
+                                           "id":  56,
+                                           "size":  "L",
+                                           "color":  "Kem",
+                                           "stock":  45
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  12,
+                      "name":  "Áo khoác dạ cho nam ",
+                      "price":  599999.00,
+                      "stock":  121,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTgD1PAFs4RP9r0zb3AcfAKTKw5T1oY4lOtgoQhrQqUuAlL75ailpzGx_75O9kmONISDl9R75naU9BnAfHCowGn3cr5-d0U-HfcyrTWiogwUZ2idOjnzl2tyMc\u0026usqp=CAc"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTgD1PAFs4RP9r0zb3AcfAKTKw5T1oY4lOtgoQhrQqUuAlL75ailpzGx_75O9kmONISDl9R75naU9BnAfHCowGn3cr5-d0U-HfcyrTWiogwUZ2idOjnzl2tyMc\u0026usqp=CAc",
+                      "description":  "Áo khoác dạ nam phong cách Hàn Quốc trẻ trung hiện đại",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  1,
+                                       "name":  "Áo"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  57,
+                                           "size":  "M",
+                                           "color":  "Kem",
+                                           "stock":  34
+                                       },
+                                       {
+                                           "id":  58,
+                                           "size":  "L",
+                                           "color":  "Kem",
+                                           "stock":  34
+                                       },
+                                       {
+                                           "id":  59,
+                                           "size":  "XL",
+                                           "color":  "Kem",
+                                           "stock":  53
+                                       }
+                                   ]
+                  },
+                  {
+                      "id":  13,
+                      "name":  "Quần kaki nam",
+                      "price":  340000.00,
+                      "stock":  169,
+                      "imageUrls":  [
+                                        "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT6YArnrWDAE4Va-DXKLp9ugN91paWqCMlW-2sDH1h9IpLQNafk8txsOEhU3UUrEI19RGVPb5OtiTCPPshCvtL-kc6q11SuoW2bUl5tUqwSeS_0AOJgz5M0hJMrqmF6lBoj_DU_dw4\u0026usqp=CAc"
+                                    ],
+                      "imageUrl":  "https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcT6YArnrWDAE4Va-DXKLp9ugN91paWqCMlW-2sDH1h9IpLQNafk8txsOEhU3UUrEI19RGVPb5OtiTCPPshCvtL-kc6q11SuoW2bUl5tUqwSeS_0AOJgz5M0hJMrqmF6lBoj_DU_dw4\u0026usqp=CAc",
+                      "description":  "Quần kaki nam Hàn Quốc ống suông",
+                      "status":  "CON_HANG",
+                      "category":  {
+                                       "id":  2,
+                                       "name":  "Quần"
+                                   },
+                      "supplier":  null,
+                      "variants":  [
+                                       {
+                                           "id":  60,
+                                           "size":  "S",
+                                           "color":  "Nâu",
+                                           "stock":  34
+                                       },
+                                       {
+                                           "id":  61,
+                                           "size":  "M",
+                                           "color":  "Nâu",
+                                           "stock":  37
+                                       },
+                                       {
+                                           "id":  62,
+                                           "size":  "L",
+                                           "color":  "Nâu",
+                                           "stock":  98
+                                       }
+                                   ]
+                  }
+              ],
+    "Count":  13
+}

@@ -1,0 +1,29 @@
+<div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h4>Giỏ hàng của bạn</h4>
+            <span class="close-cart" onclick="toggleCart()">&times;</span>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Tổng tiền:</span>
+                <span id="cartTotal">0đ</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutZaloPay()">
+                <img src="https://images.crunchbase.com/image/upload/c_pad,h_170,w_170,f_auto,b_white,q_auto:eco,dpr_1/p6shf52mre9nyl9hpgio" alt="ZaloPay" width="24">
+                Thanh toán ZaloPay
+            </button>
+        </div>
+    </div>
+
+    <div class="cart-sidebar" id="wishlistSidebar">
+        <div class="cart-header">
+            <h4>Wishlist của bạn</h4>
+            <span class="close-cart" onclick="toggleWishlist()">&times;</span>
+        </div>
+        <div class="cart-items" id="wishlistItems">
+            <!-- Wishlist items here -->
+        </div>
+    </div>

@@ -1,0 +1,44 @@
+<!-- Auth Modals -->
+    <div id="authModal" class="overlay" style="display:none; justify-content:center; align-items:center; z-index:2000">
+        <div style="background:var(--surface); padding:40px; border-radius:var(--radius); width:100%; max-width:400px; box-shadow:var(--shadow); position:relative">
+            <span onclick="closeAuthModal()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:1.5rem">&times;</span>
+            <form id="loginForm" onsubmit="event.preventDefault(); handleLogin();">
+                <h3 style="font-family:'Montserrat',serif; font-size:1.8rem; margin-bottom:24px; text-align:center">Đăng nhập</h3>
+                <div style="margin-bottom:20px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Tên đăng nhập</label>
+                    <input type="text" id="loginUser" autocomplete="username" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <div style="margin-bottom:24px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Mật khẩu</label>
+                    <input type="password" id="loginPass" autocomplete="current-password" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <button type="submit" class="btn-checkout" style="background:var(--gold); width:100%">Đăng nhập</button>
+                <p style="text-align:center; margin-top:20px; font-size:0.9rem">Chưa có tài khoản? <a href="#" onclick="switchAuth('register')" style="color:var(--gold); font-weight:600">Đăng ký ngay</a></p>
+            </form>
+            <form id="registerForm" style="display:none" onsubmit="event.preventDefault(); handleRegister();">
+                <h3 style="font-family:'Montserrat',serif; font-size:1.8rem; margin-bottom:24px; text-align:center">Đăng ký tài khoản</h3>
+                <div style="margin-bottom:20px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Họ và tên *</label>
+                    <input type="text" id="regFullName" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <div style="margin-bottom:20px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Số điện thoại *</label>
+                    <input type="tel" id="regPhone" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <div style="margin-bottom:20px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Tên đăng nhập *</label>
+                    <input type="text" id="regUser" autocomplete="username" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <div style="margin-bottom:20px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Mật khẩu *</label>
+                    <input type="password" id="regPass" autocomplete="new-password" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <div style="margin-bottom:24px">
+                    <label style="display:block; margin-bottom:8px; font-size:0.9rem">Xác nhận mật khẩu *</label>
+                    <input type="password" id="regPassConfirm" autocomplete="new-password" style="width:100%; padding:12px; border:1px solid var(--border); border-radius:8px; outline:none">
+                </div>
+                <button type="submit" class="btn-checkout" style="background:var(--gold); width:100%">Đăng ký</button>
+                <p style="text-align:center; margin-top:20px; font-size:0.9rem">Đã có tài khoản? <a href="#" onclick="switchAuth('login')" style="color:var(--gold); font-weight:600">Đăng nhập</a></p>
+            </form>
+        </div>
+    </div>

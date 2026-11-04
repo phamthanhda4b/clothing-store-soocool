@@ -1,0 +1,23 @@
+<div class="section-header">
+                        <h2>Quản lý tài khoản người dùng</h2>
+                    </div>
+                    <div class="card">
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" onclick="loadAccounts('NHAN_VIEN')">Nhân viên</button>
+                            <button class="filter-tab" onclick="loadAccounts('CUSTOMER')">Khách hàng</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Tên đăng nhập</th>
+                                        <th>Vai trò</th>
+                                        <th>Trạng thái</th>
+                                        <th>Thao tác</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="accountTable"></tbody>
+                            </table>
+                        </div>
+                        <div id="accountPagination" class="pagination-container"></div>
+                    </div>

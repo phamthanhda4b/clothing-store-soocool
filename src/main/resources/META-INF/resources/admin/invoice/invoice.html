@@ -1,0 +1,64 @@
+<div class="pos-layout">
+                        <!-- Left: Filters/Categories -->
+                        <div class="pos-sidebar-left">
+                            <h4>Categories</h4>
+                            <ul class="pos-category-list" id="posCategories">
+                                <!-- Categories will be rendered here -->
+                            </ul>
+                            
+                            <div style="margin-top:40px">
+                                <h4>Lọc theo giá</h4>
+                                <div style="display:flex; gap:10px; margin:15px 0">
+                                    <input type="number" id="posMinPrice" placeholder="Từ..." style="width:100%; padding:8px; border:1px solid var(--border); outline:none; border-radius:4px" />
+                                    <input type="number" id="posMaxPrice" placeholder="Đến..." style="width:100%; padding:8px; border:1px solid var(--border); outline:none; border-radius:4px" />
+                                </div>
+                                <button class="btn btn-primary" onclick="filterPosProducts()" style="width:100%; font-size:0.75rem; background:#111; border:none">ÁP DỤNG LỌC GIÁ</button>
+                            </div>
+                        </div>
+
+                        <!-- Center: Catalog -->
+                        <div class="pos-catalog">
+                            <div class="pos-catalog-header">
+                                <div class="search-box" style="flex:1; background:#f9f9f9; border-radius:0; border:1px solid #eee">
+                                    <span>🔍</span>
+                                    <input type="text" id="posSearch" placeholder="Search products..." oninput="filterPosProducts(this.value)" style="background:transparent" />
+                                </div>
+                                <div style="font-size:0.8rem; color:var(--text-muted)">
+                                    Showing all products
+                                </div>
+                            </div>
+                            
+                            <div class="pos-product-grid" id="posProductGrid">
+                                <!-- Products will be rendered here -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Sidebar Cart -->
+                        <div class="pos-sidebar">
+                            <div class="pos-cart-header">
+                                <h4 style="margin:0; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px">Your Cart</h4>
+                                <button class="btn btn-outline btn-sm" onclick="clearCart()" style="font-size:0.7rem">Clear</button>
+                            </div>
+                            
+                            <div class="pos-cart-items" id="invItems">
+                                <div class="empty-cart">
+                                    <div class="icon">🛍️</div>
+                                    <p>Cart is empty</p>
+                                </div>
+                            </div>
+
+                            <div class="pos-cart-footer">
+                                <div class="pos-summary" id="invTotal">
+                                    <div class="pos-summary-row">
+                                        <span>Tạm tính</span>
+                                        <span id="posSubtotal">0 ₫</span>
+                                    </div>
+                                    <div class="pos-summary-total">
+                                        <span>TỔNG CỘNG</span>
+                                        <span id="invGrandTotal">0 ₫</span>
+                                    </div>
+                                </div>
+                                <button class="pos-checkout-btn" onclick="openCheckoutModal()" style="border-radius:0; height:50px; font-weight:600; letter-spacing:1px; background:var(--gold); color:#fff; cursor:pointer; width:100%; border:none; margin-top:10px;">TIẾP TỤC THANH TOÁN</button>
+                            </div>
+                        </div>
+                    </div>

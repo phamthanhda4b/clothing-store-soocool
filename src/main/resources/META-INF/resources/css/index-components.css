@@ -1,0 +1,332 @@
+.contact-widget-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column-reverse;
+            align-items: center;
+            gap: 15px;
+            z-index: 9999;
+            font-family: 'Montserrat', sans-serif;
+            pointer-events: none;
+        }
+        
+        /* Main Floating Button */
+        .contact-main-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #000000, #333333);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            pointer-events: auto;
+        }
+        
+        .contact-main-btn::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px solid #000000;
+            opacity: 0.8;
+            animation: mainPulse 2s infinite;
+        }
+
+        .contact-main-btn svg {
+            color: #ffffff;
+            transition: transform 0.4s ease;
+        }
+
+        /* Hover & Active States */
+        .contact-widget-container.active .contact-main-btn,
+        .contact-main-btn:hover {
+            transform: scale(1.05);
+            background: linear-gradient(135deg, #333333, #000000);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+        
+        .contact-widget-container.active .contact-main-btn svg {
+            transform: rotate(135deg);
+        }
+
+        /* Sub Buttons List */
+        .contact-sub-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none;
+        }
+
+        .contact-widget-container.active .contact-sub-buttons {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Sub Button Style */
+        .contact-sub-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .contact-sub-btn:hover {
+            transform: scale(1.1) translateY(-2px);
+        }
+
+        /* Colors for different sub buttons */
+        .btn-facebook {
+            background: linear-gradient(135deg, #1877F2, #00C6FF);
+            box-shadow: 0 6px 16px rgba(24, 119, 242, 0.3);
+        }
+        .btn-zalo {
+            background: linear-gradient(135deg, #0068FF, #00C6FF);
+            box-shadow: 0 6px 16px rgba(0, 104, 255, 0.3);
+        }
+        .btn-phone {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            box-shadow: 0 6px 16px rgba(46, 204, 113, 0.3);
+        }
+
+        /* Tooltips */
+        .contact-tooltip {
+            position: absolute;
+            right: 65px;
+            background: #222222;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            pointer-events: none;
+            z-index: 100000;
+        }
+
+        .contact-tooltip::after {
+            content: '';
+            position: absolute;
+            right: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 5px 0 5px 5px;
+            border-style: solid;
+            border-color: transparent transparent transparent #222222;
+        }
+
+        .contact-sub-btn:hover .contact-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        @keyframes mainPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.4);
+                opacity: 0;
+            }
+        }
+
+        /* Coupon Picker Styling */
+        .coupon-card {
+            display: flex;
+            align-items: center;
+            background: var(--surface);
+            border: 1px dashed var(--gold);
+            border-radius: 8px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .coupon-card:hover {
+            border-color: #27ae60;
+            background: rgba(39, 174, 96, 0.05);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .coupon-card.active {
+            border: 2px solid #27ae60;
+            background: rgba(39, 174, 96, 0.08);
+        }
+        .coupon-card::before, .coupon-card::after {
+            content: '';
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: var(--background);
+            border-radius: 50%;
+            left: 80px;
+            z-index: 2;
+        }
+        .coupon-card::before {
+            top: -5px;
+            border-bottom: 1px solid var(--gold);
+        }
+        .coupon-card::after {
+            bottom: -5px;
+            border-top: 1px solid var(--gold);
+        }
+        .coupon-card.active::before {
+            border-bottom: 2px solid #27ae60;
+            border-top: none;
+            border-left: none;
+            border-right: none;
+        }
+        .coupon-card.active::after {
+            border-top: 2px solid #27ae60;
+            border-bottom: none;
+            border-left: none;
+            border-right: none;
+        }
+        .coupon-left {
+            width: 75px;
+            border-right: 1px dashed var(--gold);
+            padding-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .coupon-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.1);
+            padding: 4px 6px;
+            border-radius: 4px;
+            white-space: nowrap;
+        }
+        .coupon-right {
+            flex: 1;
+            padding-left: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .coupon-code {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-main);
+            letter-spacing: 0.5px;
+        }
+        .coupon-desc {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Back to Top Button (Bottom Left) */
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0068FF, #004ecc);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 24px rgba(0, 104, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9998;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.9);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+        }
+
+        .back-to-top-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top-btn:hover {
+            background: linear-gradient(135deg, #0052cc, #003db3);
+            transform: translateY(-4px) scale(1.08);
+            box-shadow: 0 14px 30px rgba(0, 104, 255, 0.5);
+        }
+
+        .back-to-top-btn:active {
+            transform: translateY(-1px) scale(0.96);
+        }
+
+        .back-to-top-btn svg {
+            transition: transform 0.3s ease;
+        }
+
+        .back-to-top-btn:hover svg {
+            transform: translateY(-2px);
+        }
+
+        .back-to-top-tooltip {
+            position: absolute;
+            left: 65px;
+            background: #222222;
+            color: #ffffff;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            pointer-events: none;
+            z-index: 100000;
+        }
+
+        .back-to-top-tooltip::after {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-width: 5px 5px 5px 0;
+            border-style: solid;
+            border-color: transparent #222222 transparent transparent;
+        }
+
+        .back-to-top-btn:hover .back-to-top-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }

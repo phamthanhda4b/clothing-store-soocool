@@ -1,0 +1,201 @@
+<div id="checkoutPage" style="display:none">
+        <div class="container" style="padding-top:40px">
+            <a href="#" onclick="showStoreFront()" style="text-decoration:none; color:var(--gold); font-weight:600">← Quay lại cửa hàng</a>
+        </div>
+        <div class="checkout-container">
+            <!-- Column 1: Cart Items -->
+            <div class="checkout-column">
+                <h3 class="checkout-title">Đơn hàng của bạn</h3>
+                <div id="checkoutCartItems">
+                    <!-- Items here -->
+                </div>
+                <div style="margin-top:20px">
+                    <div class="form-group">
+                        <label style="font-weight: 600; margin-bottom: 8px; display: block;">Mã giảm giá</label>
+                        <div style="display:flex; gap:10px">
+                            <input type="text" id="couponCodeInput" class="form-control" placeholder="Nhập mã hoặc chọn bên dưới..." style="text-transform: uppercase;">
+                            <button class="btn-checkout" onclick="applyCoupon()" style="width:100px; padding:0">Áp dụng</button>
+                        </div>
+                        <div id="couponMessage" style="font-size: 0.85rem; margin-top: 6px; font-weight: 600;"></div>
+                    </div>
+                    <!-- Coupon List Picker -->
+                    <div style="margin-top: 15px;">
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 8px;">🔥 Mã giảm giá HOT dành cho bạn:</span>
+                        <div id="couponList" style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Coupons rendered dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 2: Shipping Info -->
+            <div class="checkout-column">
+                <h3 class="checkout-title">Thông tin giao hàng</h3>
+                <div class="form-group">
+                    <label>Họ và tên *</label>
+                    <input type="text" id="shipName" class="form-control" placeholder="Nhập họ tên...">
+                </div>
+                <div class="form-group">
+                    <label>Số điện thoại *</label>
+                    <input type="text" id="shipPhone" class="form-control" placeholder="Số điện thoại...">
+                </div>
+                <div class="form-group">
+                    <label>Email (Nhận thông báo đơn hàng)</label>
+                    <input type="email" id="shipEmail" class="form-control" placeholder="Email...">
+                </div>
+                <div class="form-group">
+                    <label>Tỉnh / Thành phố *</label>
+                    <select id="shipCity" class="form-control">
+                        <option value="">Chọn tỉnh thành</option>
+                        <option>TP. Hà Nội</option>
+                        <option>TP. Hồ Chí Minh</option>
+                        <option>TP. Hải Phòng</option>
+                        <option>TP. Đà Nẵng</option>
+                        <option>TP. Huế</option>
+                        <option>TP. Cần Thơ</option>
+                        <option>An Giang</option>
+                        <option>Bắc Ninh</option>
+                        <option>Cà Mau</option>
+                        <option>Cao Bằng</option>
+                        <option>Điện Biên</option>
+                        <option>Đồng Nai</option>
+                        <option>Đồng Tháp</option>
+                        <option>Gia Lai</option>
+                        <option>Hà Tĩnh</option>
+                        <option>Hưng Yên</option>
+                        <option>Khánh Hòa</option>
+                        <option>Lai Châu</option>
+                        <option>Lạng Sơn</option>
+                        <option>Lào Cai</option>
+                        <option>Lâm Đồng</option>
+                        <option>Ninh Bình</option>
+                        <option>Nghệ An</option>
+                        <option>Phú Thọ</option>
+                        <option>Quảng Ngãi</option>
+                        <option>Quảng Ninh</option>
+                        <option>Quảng Trị</option>
+                        <option>Sơn La</option>
+                        <option>Tây Ninh</option>
+                        <option>Thái Nguyên</option>
+                        <option>Thanh Hóa</option>
+                        <option>Tuyên Quang</option>
+                        <option>Vĩnh Long</option>
+                        <option>Đắk Lắk</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Địa chỉ nhận hàng (Số nhà, tên đường, phường/xã...) *</label>
+                    <textarea id="shipAddress" class="form-control" rows="3" placeholder="Địa chỉ chi tiết..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ghi chú thêm</label>
+                    <textarea id="shipNote" class="form-control" rows="2" placeholder="Ví dụ: Giao giờ hành chính..."></textarea>
+                </div>
+            </div>
+
+            <!-- Column 3: Payment -->
+            <div class="checkout-column">
+                <h3 class="checkout-title">Hình thức thanh toán</h3>
+                <div class="payment-option active" onclick="selectPayment('COD', this)">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1554/1554401.png" alt="COD">
+                    <div>
+                        <div style="font-weight:600">Thanh toán khi nhận hàng (COD)</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted)">Giao hàng và thu tiền tận nơi</div>
+                    </div>
+                </div>
+                <div class="payment-option" style="margin-top:15px" onclick="selectPayment('MOMO', this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="MoMo" style="border-radius:8px;">
+                    <div>
+                        <div style="font-weight:600; color:#ae2070">Ví điện tử MoMo</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted)">Quét QR hoặc chuyển khoản MoMo</div>
+                    </div>
+                </div>
+                <div class="payment-option" style="margin-top:15px" onclick="selectPayment('ZALOPAY', this)">
+                    <img src="https://upload.wikimedia.org/wikipedia/vi/f/f9/ZaloPay_Logo.png" alt="ZaloPay">
+                    <div>
+                        <div style="font-weight:600">Ví điện tử ZaloPay</div>
+                        <div style="font-size:0.8rem; color:var(--text-muted)">Thanh toán trực tuyến an toàn</div>
+                    </div>
+                </div>
+
+                <div style="margin-top:30px">
+                    <table class="summary-table">
+                        <tr>
+                            <td>Tạm tính:</td>
+                            <td id="summarySubtotal" style="text-align:right">0đ</td>
+                        </tr>
+                        <tr>
+                            <td>Phí giao hàng:</td>
+                            <td style="text-align:right">Miễn phí</td>
+                        </tr>
+                        <tr class="total">
+                            <td>Tổng cộng:</td>
+                            <td id="summaryTotal" style="text-align:right">0đ</td>
+                        </tr>
+                    </table>
+                    <button class="btn-checkout" onclick="confirmPayment()" style="width:100%; margin-top:20px; font-size:1.1rem; padding:18px">XÁC NHẬN THANH TOÁN</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MoMo Payment Modal -->
+    <div id="momoModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); z-index:3000; justify-content:center; align-items:center;">
+        <div style="background:#fff; border-radius:20px; padding:36px 32px; max-width:440px; width:92%; text-align:center; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.25);">
+            <span onclick="closeMomoModal()" style="position:absolute; top:16px; right:20px; cursor:pointer; font-size:1.6rem; color:#888; line-height:1;">&times;</span>
+
+            <!-- MoMo Header -->
+            <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:20px;">
+                <img src="https://upload.wikimedia.org/wikipedia/vi/f/fe/MoMo_Logo.png" alt="MoMo" style="height:40px; border-radius:8px;">
+                <div style="text-align:left;">
+                    <div style="font-weight:700; font-size:1.1rem; color:#ae2070;">Thanh toán MoMo</div>
+                    <div style="font-size:0.78rem; color:#888;">VintFashion Official</div>
+                </div>
+            </div>
+
+            <!-- Amount -->
+            <div style="background:#fdf0f7; border:1px solid #f0c0d8; border-radius:12px; padding:16px; margin-bottom:20px;">
+                <div style="font-size:0.82rem; color:#888; margin-bottom:4px;">Số tiền cần thanh toán</div>
+                <div id="momoAmount" style="font-size:2rem; font-weight:800; color:#ae2070;">0đ</div>
+                <div id="momoOrderCode" style="font-size:0.8rem; color:#aaa; margin-top:4px;"></div>
+            </div>
+
+            <!-- QR Code area -->
+            <div style="margin-bottom:18px;">
+                <div style="font-size:0.85rem; color:#555; margin-bottom:12px; font-weight:600;">Quét mã QR để thanh toán</div>
+                <div id="momoQrContainer" style="display:flex; justify-content:center;">
+                    <img id="momoQrImg" src="" alt="MoMo QR" style="width:200px; height:200px; border:3px solid #ae2070; border-radius:12px; background:#f9f9f9;">
+                </div>
+            </div>
+
+            <!-- OR divider -->
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                <div style="flex:1; height:1px; background:#eee;"></div>
+                <span style="font-size:0.8rem; color:#aaa;">hoặc chuyển khoản thủ công</span>
+                <div style="flex:1; height:1px; background:#eee;"></div>
+            </div>
+
+            <!-- Manual transfer info -->
+            <div style="background:#f9f9f9; border-radius:10px; padding:14px; text-align:left; font-size:0.88rem; margin-bottom:20px;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="color:#666;">Số điện thoại MoMo:</span>
+                    <span style="font-weight:700; color:#ae2070;">0909 123 456</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+                    <span style="color:#666;">Tên tài khoản:</span>
+                    <span style="font-weight:600;">VINT FASHION STORE</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span style="color:#666;">Nội dung CK:</span>
+                    <span id="momoTransferNote" style="font-weight:700; color:#000; font-size:0.82rem;"></span>
+                </div>
+            </div>
+
+            <!-- Confirm button -->
+            <button onclick="confirmMomoPayment()" style="width:100%; padding:14px; background:linear-gradient(135deg, #ae2070, #d63384); color:#fff; border:none; border-radius:10px; font-weight:700; font-size:1rem; cursor:pointer; letter-spacing:0.5px;">
+                ✓ Tôi đã chuyển khoản thành công
+            </button>
+            <div style="font-size:0.75rem; color:#aaa; margin-top:10px;">Đơn hàng sẽ được xác nhận sau khi thần tài kiểm tra thanh toán</div>
+        </div>
+    </div>
+

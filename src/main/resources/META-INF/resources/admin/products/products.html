@@ -1,0 +1,31 @@
+<div class="section-header">
+                        <h2>Danh sách sản phẩm</h2>
+                        <div class="search-box" style="position:relative">
+                            <span>🔍</span>
+                            <input type="text" id="productSearch" placeholder="Tìm sản phẩm..."
+                                oninput="searchProducts(this.value)" />
+                            <div class="suggest-list" id="productSuggest"></div>
+                        </div>
+                        <div class="filter-box">
+                            <select id="adminProductFilterSelect" onchange="handleProductFilterChange(this)" style="padding: 9px 12px; border: 1px solid var(--border); border-radius: 7px; background: var(--surface2); color: var(--text); outline: none; font-size: 0.85rem; min-width: 160px; cursor: pointer;">
+                                <!-- Dynamically populated by JS -->
+                            </select>
+                        </div>
+                        <button class="btn btn-primary" onclick="openProductModal()">+ Thêm sản phẩm</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sản phẩm</th>
+                                    <th>Danh mục</th>
+                                    <th>Giá bán</th>
+                                    <th>Tồn kho</th>
+                                    <th>Trạng thái</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTable"></tbody>
+                        </table>
+                    </div>
+                    <div id="productPagination" class="pagination-container"></div>

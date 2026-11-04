@@ -1,0 +1,92 @@
+<div class="section-header">
+                        <h2>Quản lý kho</h2>
+                    </div>
+                    <div class="wh-grid">
+                        <div>
+                            <div
+                                style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">
+                                ⚠️ Cảnh báo sắp hết hàng</div>
+                            <div class="table-wrap" style="margin-bottom:20px">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Sản phẩm</th>
+                                            <th>Tồn kho</th>
+                                            <th>Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="lowStockTable"></tbody>
+                                </table>
+                            </div>
+                            <div
+                                style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">
+                                📦 Nhập kho</div>
+                            <div
+                                style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px">
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>1. Danh mục sản phẩm</label>
+                                        <select id="whCategory" onchange="filterWhProducts()"
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none">
+                                            <option value="">-- Tất cả danh mục --</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>2. Tìm kiếm nhanh sản phẩm</label>
+                                        <input type="text" id="whSearch" placeholder="🔍 Nhập tên hoặc mã để tìm..." oninput="filterWhProducts()"
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none" />
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>3. Chọn sản phẩm <span id="whProductCount" style="font-size:0.75rem;color:var(--gold);font-weight:normal"></span></label>
+                                        <select id="whProduct" onchange="updateWhVariants(this.value)"
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none">
+                                            <option value="">-- Chọn sản phẩm --</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-field">
+                                        <label>4. Mẫu mã (Size/Màu)</label>
+                                        <select id="whVariant"
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none">
+                                            <option value="">-- Mẫu mặc định --</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-field">
+                                        <label>Số lượng nhập</label>
+                                        <input type="number" id="whQty" min="1" value="1"
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none" />
+                                    </div>
+                                    <div class="form-field">
+                                        <label>Ghi chú</label>
+                                        <input type="text" id="whNote" placeholder="Ghi chú nhập kho..."
+                                            style="width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:10px;border-radius:7px;outline:none" />
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:6px"
+                                    onclick="importStock()">✅ Xác nhận nhập kho</button>
+                            </div>
+                        </div>
+                        <div>
+                            <div
+                                style="font-size:.82rem;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px">
+                                📋 Lịch sử nhập/xuất kho</div>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Sản phẩm</th>
+                                            <th>Loại</th>
+                                            <th>SL</th>
+                                            <th>Ghi chú</th>
+                                            <th>Thời gian</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="whLogTable"></tbody>
+                                </table>
+                            </div>
+                            <div id="whLogPagination" class="pagination-container"></div>
+                        </div>
+                    </div>

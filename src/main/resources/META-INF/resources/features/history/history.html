@@ -1,0 +1,19 @@
+<div id="historyModal" class="overlay" style="display:none; justify-content:center; align-items:center; z-index:2000">
+        <div style="background:var(--surface); padding:30px; border-radius:12px; width:90%; max-width:800px; max-height:80vh; overflow-y:auto; box-shadow:var(--shadow); position:relative">
+            <span onclick="closeHistoryModal()" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:1.5rem">&times;</span>
+            <h3 style="font-family:'Montserrat',serif; font-size:1.8rem; margin-bottom:20px;">Lịch sử mua hàng</h3>
+            <div id="historyList"></div>
+        </div>
+    </div>
+
+    <div id="invoiceDetailModal" class="overlay" style="display:none; justify-content:center; align-items:center; z-index:2100">
+        <div style="background:var(--surface); padding:30px; border-radius:12px; width:90%; max-width:600px; max-height:80vh; overflow-y:auto; box-shadow:var(--shadow); position:relative">
+            <span onclick="document.getElementById('invoiceDetailModal').style.display='none'" style="position:absolute; top:20px; right:20px; cursor:pointer; font-size:1.5rem">&times;</span>
+            <h3 style="font-family:'Montserrat',serif; font-size:1.5rem; margin-bottom:15px;">Chi tiết đơn hàng</h3>
+            <div id="invDetailContent"></div>
+            <div style="margin-top:20px; text-align:right; display:flex; justify-content:flex-end; gap:10px;">
+                <button id="btnCancelOrder" class="btn-checkout" style="background:#e67e22; width:auto; display:none;" onclick="cancelOrder()">Hủy đặt hàng</button>
+                <button id="btnReturnOrder" class="btn-checkout" style="background:#e74c3c; width:auto; display:none;" onclick="submitReturnOrder()">Yêu cầu hoàn hàng</button>
+            </div>
+        </div>
+    </div>

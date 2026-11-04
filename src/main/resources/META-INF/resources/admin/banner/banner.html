@@ -1,0 +1,29 @@
+<div class="section-header">
+    <h2>Quản lý Banner & Slide</h2>
+    <div style="display:flex; gap:10px;">
+        <button class="btn btn-outline" onclick="resetBannersToDefault()">
+            <i class="bi bi-arrow-counterclockwise"></i> Khôi phục mặc định
+        </button>
+        <button class="btn btn-primary" onclick="saveBanners()">
+            <i class="bi bi-check-lg"></i> Lưu tất cả thay đổi
+        </button>
+    </div>
+</div>
+
+<!-- HERO BANNERS -->
+<div class="banner-section-title">
+    <i class="bi bi-images" style="color:#4A90E2; font-size:1.1rem;"></i>
+    <span>Slide Banner Trang Chủ (3 slide)</span>
+    <span class="banner-hint">Ảnh sẽ hiển thị trên vùng banner lớn đầu trang</span>
+</div>
+
+<div id="heroBannerList" class="banner-card-list"></div>
+
+<!-- SPORTS BANNER -->
+<div class="banner-section-title" style="margin-top:32px;">
+    <i class="bi bi-lightning-charge-fill" style="color:#10b981; font-size:1.1rem;"></i>
+    <span>Banner Thể Thao (1 slide)</span>
+    <span class="banner-hint">Vách ngăn giữa sản phẩm thường và sản phẩm thể thao</span>
+</div>
+
+<div id="sportsBannerCard" class="banner-card-list"></div>

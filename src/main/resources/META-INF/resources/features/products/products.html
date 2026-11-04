@@ -1,0 +1,154 @@
+<section class="container" id="products" style="scroll-margin-top: 80px;">
+    <div class="section-title">
+        <span class="section-subtitle">— Sản phẩm —</span>
+        <h3>Bộ Sưu Tập Sản Phẩm</h3>
+        <p>Tìm kiếm và lựa chọn thời trang theo phong cách riêng của bạn</p>
+    </div>
+
+    <div class="storefront-layout">
+        <!-- Sidebar Filter Container -->
+        <aside class="sidebar-filter">
+            <div class="filter-header">
+                <div class="filter-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+                    <span>Bộ Lọc Tìm Kiếm</span>
+                </div>
+                <button type="button" class="btn-reset-filter" onclick="resetAllFilters()" title="Xóa tất cả bộ lọc">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+                    Xóa lọc
+                </button>
+            </div>
+
+            <!-- Active Filter Badges Container -->
+            <div id="activeFilterTags" class="active-filter-tags" style="display:none;"></div>
+
+            <!-- Sort By Group -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <span>Sắp xếp theo</span>
+                </label>
+                <div class="custom-select-wrapper">
+                    <select id="sortFilter" class="modern-select" onchange="applyFilters()">
+                        <option value="default">✨ Mặc định (Nổi bật)</option>
+                        <option value="price-asc">💵 Giá: Thấp → Cao</option>
+                        <option value="price-desc">💎 Giá: Cao → Thấp</option>
+                        <option value="name-asc">🔤 Tên: A → Z</option>
+                        <option value="name-desc">🔤 Tên: Z → A</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Category Group -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <span>Danh mục sản phẩm</span>
+                </label>
+                <div class="custom-select-wrapper">
+                    <select id="categoryFilter" class="modern-select" onchange="applyFilters()">
+                        <option value="all">Tất cả danh mục</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Price Range Presets & Inputs -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <span>Khoảng giá (VNĐ)</span>
+                </label>
+                <div class="price-presets">
+                    <button type="button" class="price-chip" onclick="setPricePreset(0, 200000, this)">Dưới 200k</button>
+                    <button type="button" class="price-chip" onclick="setPricePreset(200000, 500000, this)">200k - 500k</button>
+                    <button type="button" class="price-chip" onclick="setPricePreset(500000, 1000000, this)">500k - 1tr</button>
+                    <button type="button" class="price-chip" onclick="setPricePreset(1000000, null, this)">Trên 1tr</button>
+                </div>
+                <div class="price-input-row">
+                    <div class="price-input-wrapper">
+                        <input type="number" id="minPrice" class="modern-input" placeholder="Từ" oninput="clearPriceChips(); applyFilters()">
+                        <span class="currency-tag">đ</span>
+                    </div>
+                    <span class="price-separator">—</span>
+                    <div class="price-input-wrapper">
+                        <input type="number" id="maxPrice" class="modern-input" placeholder="Đến" oninput="clearPriceChips(); applyFilters()">
+                        <span class="currency-tag">đ</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Supplier Group -->
+            <div class="filter-group">
+                <label class="filter-label">
+                    <span>Nhà cung cấp</span>
+                </label>
+                <div class="custom-select-wrapper">
+                    <select id="supplierFilter" class="modern-select" onchange="applyFilters()">
+                        <option value="all">Tất cả nhà cung cấp</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Best Seller Toggle Switch -->
+            <div class="filter-group toggle-group">
+                <label class="toggle-label" for="bestSellerFilter">
+                    <span class="toggle-text">
+                        <span class="fire-icon">🔥</span> Hàng bán chạy nhất
+                    </span>
+                    <input type="checkbox" id="bestSellerFilter" class="toggle-checkbox" onchange="applyFilters()">
+                    <span class="toggle-switch"></span>
+                </label>
+            </div>
+
+            <!-- New Products Widget -->
+            <div class="sidebar-widget" style="margin-top: 25px;">
+                <div class="widget-title">
+                    <span>⚡ Sản phẩm mới nhất</span>
+                </div>
+                <div id="sidebarNewProducts">
+                    <!-- JS will populate this -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Product Grid & Pagination Column -->
+        <div class="product-content-col" style="display: flex; flex-direction: column; min-width: 0; flex: 1;">
+            <!-- Results Header Bar -->
+            <div class="results-bar">
+                <span id="productCountInfo">Đang tìm sản phẩm...</span>
+                <span style="font-size: 0.8rem; color: #94a3b8;">Hiển thị kết quả tối ưu</span>
+            </div>
+
+            <div class="product-grid" id="productGrid" style="margin-bottom: 40px;">
+                <!-- Products loaded dynamically -->
+            </div>
+            
+            <div id="pagination" style="display: flex; justify-content: center; gap: 8px; margin-bottom: 40px; align-items: center; flex-wrap: wrap;"></div>
+        </div>
+    </div>
+
+    <!-- 1. Sports Ad Slide Banner (Full Width Divider Banner between main products & sports products) -->
+    <div id="sportsBannerContainer" class="sports-divider-banner">
+        <div class="sports-banner-slider">
+            <div class="sports-banner-content">
+                <span class="sports-badge">🔥 VINT-SPORTS COLLECTION 2026</span>
+                <h2>Bứt Phá Giới Hạn — Phong Cách Thể Thao Đẳng Cấp</h2>
+                <p>Khám phá bộ sưu tập trang phục thể thao thoáng khí, co giãn 4 chiều tối ưu cho mọi hoạt động thể thao & vận động mạnh.</p>
+                <a href="#sportsProductsSection" class="sports-btn-explore" onclick="event.preventDefault(); document.getElementById('sportsProductsSection').scrollIntoView({behavior:'smooth'});">
+                    KHÁM PHÁ BỘ SƯU TẬP THỂ THAO <i class="bi bi-arrow-down"></i>
+                </a>
+            </div>
+            <div class="sports-banner-image">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&q=80&w=1000" alt="Vint Sports Banner">
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Sports Products Carousel Section (Separate Section Below the Ad Slide Banner) -->
+    <div id="sportsProductsSection" class="sports-products-section">
+        <div class="sports-carousel-wrapper">
+            <button class="sports-arrow-float prev" onclick="scrollSportsCarousel(-1)" title="Sản phẩm trước"><i class="bi bi-chevron-left"></i></button>
+            <div class="sports-carousel-track" id="sportsCarouselTrack">
+                <!-- Sports products populated dynamically via JS -->
+            </div>
+            <button class="sports-arrow-float next" onclick="scrollSportsCarousel(1)" title="Sản phẩm tiếp theo"><i class="bi bi-chevron-right"></i></button>
+        </div>
+    </div>
+</section>

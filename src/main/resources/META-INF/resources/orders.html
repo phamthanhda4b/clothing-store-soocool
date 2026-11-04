@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng của bạn — VintFashion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/css/index-main.css">
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: var(--bg);
+        }
+
+        .orders-hero {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .orders-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #000;
+            margin-bottom: 8px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .orders-hero p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .orders-container {
+            max-width: 1100px;
+            margin: 30px auto 60px;
+            padding: 0 20px;
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        .modern-footer {
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .orders-filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .order-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .order-tab {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: #f5f5f5;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .order-tab:hover, .order-tab.active {
+            background: #000000;
+            color: #ffffff;
+        }
+
+        .order-search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f5f5;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 6px 16px;
+            width: 280px;
+        }
+
+        .order-search-box input {
+            border: none;
+            outline: none;
+            background: transparent;
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        .order-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            transition: all 0.2s ease;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            border-color: #cccccc;
+        }
+
+        .order-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #fafafa;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .order-code-badge {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #000000;
+        }
+
+        .order-date {
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-left: 10px;
+        }
+
+        .status-badge-inline {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .status-CHO_DUYET { background: #fff3cd; color: #856404; }
+        .status-CHO_LAY_HANG { background: #cce5ff; color: #004085; }
+        .status-DANG_GIAO { background: #e2e3e5; color: #383d41; }
+        .status-DA_GIAO { background: #d4edda; color: #155724; }
+        .status-DA_HUY { background: #f8d7da; color: #721c24; }
+        .status-TRA_HANG { background: #e2e3e5; color: #383d41; }
+
+        .order-card-body {
+            padding: 20px 24px;
+        }
+
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .order-item-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-item-info {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .order-item-img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: #111;
+        }
+
+        .order-item-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .order-item-price {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #000;
+        }
+
+        .order-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+            background: #ffffff;
+            border-top: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .order-total-price {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .order-action-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-order-action {
+            padding: 8px 18px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border);
+            background: #ffffff;
+            color: #111111;
+        }
+
+        .btn-order-action:hover {
+            background: #f0f0f0;
+        }
+
+        .btn-order-cancel {
+            border-color: #e67e22;
+            color: #e67e22;
+            background: rgba(230, 126, 34, 0.05);
+        }
+
+        .btn-order-cancel:hover {
+            background: #e67e22;
+            color: #ffffff;
+        }
+
+        .btn-order-return {
+            border-color: #e74c3c;
+            color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        .btn-order-return:hover {
+            background: #e74c3c;
+            color: #ffffff;
+        }
+
+        /* Detail Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 18px;
+            right: 20px;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #888;
+        }
+
+        .modal-close-btn:hover { color: #000; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="logo" style="display: flex; align-items: center; gap: 10px; cursor: pointer;" onclick="window.location.href='/'">
+                <img src="/assets/logo-icon.png" alt="VF Logo" style="height: 38px; width: auto; object-fit: contain;">
+                <div style="display: flex; flex-direction: column; justify-content: center;">
+                    <h1 style="line-height: 1; margin-bottom: 2px; margin-top: 0;">VintFashion</h1>
+                    <span style="font-size: 0.65rem; font-weight: 500; color: var(--text-muted); letter-spacing: 1.5px; text-transform: uppercase;">Thời trang, phong cách</span>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="/">TRANG CHỦ</a>
+                <a href="/#products">SẢN PHẨM</a>
+                <a href="/orders.html" class="active">ĐƠN HÀNG CỦA BẠN</a>
+                <a href="/Admin.html" id="adminLink" style="font-weight: 700; display: none;">QUẢN TRỊ</a>
+            </div>
+            <div class="header-actions">
+                <div id="userStatusBox" style="display: flex; align-items: center; gap: 12px;">
+                    <span id="userNameSpan" style="font-size: 0.88rem; font-weight: 600;"></span>
+                    <a href="/" class="filter-btn" style="padding: 6px 14px; font-size: 0.8rem; text-decoration:none;">VỀ TRANG CHỦ</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Orders Hero Banner -->
+    <section class="orders-hero">
+        <h1>Đơn hàng của bạn</h1>
+        <p>Theo dõi tiến độ giao hàng, lịch sử mua hàng và quản lý tất cả đơn hàng tại VintFashion</p>
+    </section>
+
+    <!-- Main Container -->
+    <main class="orders-container">
+        <!-- Filter & Search Bar -->
+        <div class="orders-filter-bar">
+            <div class="order-tabs">
+                <button class="order-tab active" onclick="setFilterStatus('ALL', this)">Tất cả đơn</button>
+                <button class="order-tab" onclick="setFilterStatus('Đang chờ duyệt', this)">Chờ duyệt</button>
+                <button class="order-tab" onclick="setFilterStatus('Chờ lấy hàng', this)">Chờ lấy hàng</button>
+                <button class="order-tab" onclick="setFilterStatus('Đã giao', this)">Đã giao</button>
+                <button class="order-tab" onclick="setFilterStatus('Đã hủy', this)">Đã hủy</button>
+            </div>
+            <div class="order-search-box">
+                <i class="bi bi-search" style="margin-right: 8px; color: #888;"></i>
+                <input type="text" id="orderSearchInput" placeholder="Tìm kiếm theo mã đơn, sđt..." oninput="renderOrders()">
+            </div>
+        </div>
+
+        <!-- Orders Cards Container -->
+        <div id="ordersContainer">
+            <p style="text-align:center; padding:50px; color:var(--text-muted); font-size: 1rem;">Đang tải danh sách đơn hàng...</p>
+        </div>
+    </main>
+
+    <!-- Invoice Detail Modal -->
+    <div id="invoiceDetailModal" class="modal-overlay">
+        <div class="modal-content-card">
+            <span class="modal-close-btn" onclick="closeDetailModal()">&times;</span>
+            <h3 style="font-family:'Montserrat',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:15px; text-align:center;">Chi tiết đơn hàng</h3>
+            <div id="invDetailContent"></div>
+            <div style="margin-top:24px; display:flex; justify-content:flex-end; gap:12px;">
+                <button id="btnCancelOrder" class="btn-order-action btn-order-cancel" style="display:none;" onclick="cancelOrder()">Hủy đơn hàng này</button>
+                <button id="btnReturnOrder" class="btn-order-action btn-order-return" style="display:none;" onclick="submitReturnOrder()">Yêu cầu hoàn hàng</button>
+                <button class="btn-order-action" onclick="closeDetailModal()">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="modern-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 VintFashion. Tất cả các quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <script>
+        let invoices = [];
+        let currentFilter = 'ALL';
+        let currentInvForAction = null;
+        let currentUser = null;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkUser();
+            await loadOrders();
+        });
+
+        function checkUser() {
+            try {
+                const stored = localStorage.getItem('user');
+                if (stored) {
+                    currentUser = JSON.parse(stored);
+                    const nameSpan = document.getElementById('userNameSpan');
+                    if (nameSpan) nameSpan.innerText = 'Xin chào, ' + (currentUser.fullName || currentUser.username);
+                    if (currentUser.role === 'ADMIN' || currentUser.role === 'ROLE_ADMIN') {
+                        const adminLink = document.getElementById('adminLink');
+                        if (adminLink) adminLink.style.display = 'inline-block';
+                    }
+                }
+            } catch (e) {}
+        }
+
+        async function loadOrders() {
+            try {
+                const res = await fetch('/api/invoices?t=' + Date.now());
+                const allInvoices = await res.json();
+                
+                const guestInvs = JSON.parse(localStorage.getItem('guestInvoices') || '[]');
+                
+                // Filter invoices for user or guest session
+                invoices = allInvoices.filter(i => {
+                    const isUserInv = currentUser && i.customer && (i.customer.id === currentUser.id || i.customer.username === currentUser.username);
+                    const isGuestInv = guestInvs.includes(i.id);
+                    return isUserInv || isGuestInv;
+                });
+
+                invoices.sort((a, b) => b.id - a.id);
+                renderOrders();
+            } catch (err) {
+                console.error("Lỗi tải hóa đơn:", err);
+                document.getElementById('ordersContainer').innerHTML = `
+                    <div style="text-align:center; padding:60px 20px; background:#fff; border:1px solid var(--border); border-radius:10px;">
+                        <i class="bi bi-exclamation-triangle" style="font-size:3rem; color:#e74c3c;"></i>
+                        <h3 style="margin-top:14px; font-size:1.2rem;">Không thể kết nối đến máy chủ</h3>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">Vui lòng kiểm tra lại kết nối mạng hoặc thử lại sau.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function setFilterStatus(status, btn) {
+            currentFilter = status;
+            document.querySelectorAll('.order-tab').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            renderOrders();
+        }
+
+        function renderOrders() {
+            const container = document.getElementById('ordersContainer');
+            const searchVal = document.getElementById('orderSearchInput').value.toLowerCase().trim();
+
+            let filtered = invoices.filter(inv => {
+                const status = inv.orderStatus || 'Đang chờ duyệt';
+                let matchStatus = true;
+                if (currentFilter !== 'ALL' && status !== currentFilter) {
+                    matchStatus = false;
+                }
+
+                let matchSearch = true;
+                if (searchVal) {
+                    const code = (inv.invoiceCode || '').toLowerCase();
+                    const phone = (inv.customerPhone || (inv.customer ? inv.customer.phone : '') || '').toLowerCase();
+                    const name = (inv.customerName || (inv.customer ? inv.customer.fullName : '') || '').toLowerCase();
+                    const hasItem = (inv.items || []).some(i => (i.productName || '').toLowerCase().includes(searchVal));
+
+                    if (!code.includes(searchVal) && !phone.includes(searchVal) && !name.includes(searchVal) && !hasItem) {
+                        matchSearch = false;
+                    }
+                }
+
+                return matchStatus && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding:60px 20px; background:#fff; border:1px solid var(--border); border-radius:10px;">
+                        <i class="bi bi-bag-x" style="font-size:3.5rem; color:#ccc;"></i>
+                        <h3 style="margin-top:14px; font-size:1.3rem; font-weight:700;">Chưa có đơn hàng nào</h3>
+                        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">Bạn chưa thực hiện đơn hàng nào phù hợp với bộ lọc này.</p>
+                        <a href="/" style="display:inline-block; margin-top:18px; padding:10px 24px; background:#000; color:#fff; text-decoration:none; font-weight:600; border-radius:6px; font-size:0.88rem;">Khám phá sản phẩm ngay</a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(inv => {
+                const status = inv.orderStatus || 'Đang chờ duyệt';
+                const createdDate = inv.createdAt ? inv.createdAt.substring(0, 19).replace('T', ' ') : 'N/A';
+                const isPaid = inv.paymentStatus === 'DA_THANH_TOAN';
+                const paymentBadge = isPaid 
+                    ? '<span style="color:#27ae60; font-weight:600;"><i class="bi bi-check-circle-fill"></i> Đã thanh toán</span>' 
+                    : '<span style="color:#e67e22; font-weight:600;"><i class="bi bi-clock-history"></i> Chưa thanh toán</span>';
+
+                let statusClass = 'status-CHO_DUYET';
+                if (status === 'Chờ lấy hàng') statusClass = 'status-CHO_LAY_HANG';
+                else if (status === 'Đang giao') statusClass = 'status-DANG_GIAO';
+                else if (status === 'Đã giao') statusClass = 'status-DA_GIAO';
+                else if (status === 'Đã hủy') statusClass = 'status-DA_HUY';
+                else if (status === 'Trả hàng') statusClass = 'status-TRA_HANG';
+
+                const itemsHtml = (inv.items || []).map(item => `
+                    <div class="order-item-row">
+                        <div class="order-item-info">
+                            <img src="${item.imageUrl || 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=100'}" class="order-item-img" alt="${item.productName}">
+                            <div>
+                                <div class="order-item-name">${item.productName}</div>
+                                <div class="order-item-meta">${item.variantName ? item.variantName + ' | ' : ''}Số lượng: ${item.quantity}</div>
+                            </div>
+                        </div>
+                        <div class="order-item-price">${item.subtotal.toLocaleString()}đ</div>
+                    </div>
+                `).join('');
+
+                const canCancel = (status === 'Đang chờ duyệt' || status === 'Chờ lấy hàng');
+                const canReturn = (status === 'Đã giao');
+
+                return `
+                    <div class="order-card">
+                        <div class="order-card-header">
+                            <div>
+                                <span class="order-code-badge">Mã đơn: #${inv.invoiceCode}</span>
+                                <span class="order-date"><i class="bi bi-calendar3"></i> ${createdDate}</span>
+                            </div>
+                            <div style="display:flex; align-items:center; gap:14px;">
+                                <span style="font-size:0.82rem;">${paymentBadge} (${inv.paymentMethod || 'COD'})</span>
+                                <span class="status-badge-inline ${statusClass}">${status}</span>
+                            </div>
+                        </div>
+                        <div class="order-card-body">
+                            ${itemsHtml}
+                        </div>
+                        <div class="order-card-footer">
+                            <div>
+                                <span style="font-size:0.85rem; color:var(--text-muted);">Thành tiền: </span>
+                                <span class="order-total-price">${inv.finalAmount.toLocaleString()}đ</span>
+                            </div>
+                            <div class="order-action-btns">
+                                <button class="btn-order-action" onclick="viewInvoiceDetail(${inv.id})"><i class="bi bi-eye"></i> Chi tiết đơn</button>
+                                ${canCancel ? `<button class="btn-order-action btn-order-cancel" onclick="quickCancelOrder(${inv.id})"><i class="bi bi-x-circle"></i> Hủy đơn</button>` : ''}
+                                ${canReturn ? `<button class="btn-order-action btn-order-return" onclick="quickReturnOrder(${inv.id})"><i class="bi bi-arrow-return-left"></i> Trả hàng</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function viewInvoiceDetail(invId) {
+            const inv = invoices.find(i => i.id === invId);
+            if (!inv) return;
+            currentInvForAction = inv;
+
+            const modal = document.getElementById('invoiceDetailModal');
+            const content = document.getElementById('invDetailContent');
+            const btnCancel = document.getElementById('btnCancelOrder');
+            const btnReturn = document.getElementById('btnReturnOrder');
+
+            const status = inv.orderStatus || 'Đang chờ duyệt';
+
+            btnCancel.style.display = (status === 'Đang chờ duyệt' || status === 'Chờ lấy hàng') ? 'inline-block' : 'none';
+            btnReturn.style.display = (status === 'Đã giao') ? 'inline-block' : 'none';
+
+            content.innerHTML = `
+                <div style="background:#f9f9f9; padding:16px; border-radius:8px; margin-bottom:16px; font-size:0.92rem;">
+                    <p><b>Mã đơn hàng:</b> <span style="color:#000; font-weight:700;">#${inv.invoiceCode}</span></p>
+                    <p><b>Ngày đặt hàng:</b> ${inv.createdAt ? inv.createdAt.substring(0,19).replace('T', ' ') : 'N/A'}</p>
+                    <p><b>Trạng thái đơn:</b> <b style="color:#000;">${status}</b></p>
+                    <p><b>Hình thức thanh toán:</b> ${inv.paymentMethod || 'COD'} (${inv.paymentStatus === 'DA_THANH_TOAN' ? '<span style="color:green;font-weight:600;">Đã thanh toán</span>' : '<span style="color:orange;font-weight:600;">Chưa thanh toán</span>'})</p>
+                </div>
+                <div style="border:1px solid var(--border); padding:16px; border-radius:8px; margin-bottom:16px; font-size:0.92rem;">
+                    <h4 style="margin-bottom:8px; font-size:1rem; font-weight:700;">Địa chỉ nhận hàng</h4>
+                    <p><b>Người nhận:</b> ${inv.customerName || (inv.customer ? inv.customer.fullName : 'Khách hàng')}</p>
+                    <p><b>Số điện thoại:</b> ${inv.customerPhone || (inv.customer ? inv.customer.phone : 'N/A')}</p>
+                    <p><b>Địa chỉ:</b> ${inv.shippingAddress || 'N/A'}</p>
+                </div>
+                <h4 style="margin-bottom:10px; font-size:1rem; font-weight:700;">Sản phẩm đã mua:</h4>
+                <div style="border:1px solid var(--border); border-radius:8px; padding:10px 16px; margin-bottom:16px;">
+                    ${(inv.items || []).map(i => `
+                        <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #eee;">
+                            <div>
+                                <div style="font-weight:600;">${i.productName}</div>
+                                <div style="font-size:0.8rem; color:#666;">${i.variantName ? i.variantName + ' | ' : ''}Số lượng: ${i.quantity}</div>
+                            </div>
+                            <div style="font-weight:700;">${i.subtotal.toLocaleString()}đ</div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div style="text-align:right; font-size:1.15rem; font-weight:700;">
+                    Tổng tiền: <span style="color:#000;">${inv.finalAmount.toLocaleString()}đ</span>
+                </div>
+            `;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('invoiceDetailModal').style.display = 'none';
+        }
+
+        async function quickCancelOrder(invId) {
+            const inv = invoices.find(i => i.id === invId);
+            if (!inv) return;
+            currentInvForAction = inv;
+            await cancelOrder();
+        }
+
+        async function quickReturnOrder(invId) {
+            const inv = invoices.find(i => i.id === invId);
+            if (!inv) return;
+            currentInvForAction = inv;
+            await submitReturnOrder();
+        }
+
+        async function cancelOrder() {
+            if (!currentInvForAction) return;
+            if (!confirm('Bạn có chắc chắn muốn hủy đơn hàng #' + currentInvForAction.invoiceCode + '?')) return;
+
+            try {
+                const res = await fetch('/api/invoices/' + currentInvForAction.id + '/status', {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ orderStatus: 'Đã hủy' })
+                });
+
+                if (res.ok) {
+                    alert('Đã hủy đơn hàng thành công!');
+                    closeDetailModal();
+                    await loadOrders();
+                } else {
+                    alert('Không thể hủy đơn hàng này.');
+                }
+            } catch (e) {
+                alert('Có lỗi xảy ra khi hủy đơn hàng.');
+            }
+        }
+
+        async function submitReturnOrder() {
+            if (!currentInvForAction) return;
+            const reason = prompt('Vui lòng nhập lý do yêu cầu trả hàng:');
+            if (reason === null) return;
+            if (reason.trim() === '') {
+                alert('Vui lòng nhập lý do trả hàng!');
+                return;
+            }
+
+            try {
+                const body = {
+                    invoiceId: currentInvForAction.id,
+                    customerId: currentInvForAction.customer ? currentInvForAction.customer.id : null,
+                    reason: reason.trim(),
+                    items: (currentInvForAction.items || []).map(i => ({
+                        productId: i.productId,
+                        variantId: i.variantId,
+                        quantity: i.quantity,
+                        refundAmount: i.subtotal
+                    }))
+                };
+
+                const res = await fetch('/api/returns', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(body)
+                });
+
+                if (res.ok) {
+                    alert('Đã gửi yêu cầu trả hàng thành công!');
+                    closeDetailModal();
+                    await loadOrders();
+                } else {
+                    alert('Không thể gửi yêu cầu trả hàng.');
+                }
+            } catch (e) {
+                alert('Có lỗi xảy ra khi gửi yêu cầu trả hàng.');
+            }
+        }
+    </script>
+</body>
+</html>

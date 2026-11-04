@@ -1,0 +1,74 @@
+/* CSS for productDetail */
+
+#pdDesc img {
+    max-width: 75%;
+    height: auto;
+    border-radius: 16px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+#pdDesc iframe,
+#pdDesc video {
+    max-width: 100%;
+    border-radius: 16px;
+    margin: 15px auto;
+    display: block;
+}
+
+/* Image Carousel Arrows */
+.pd-img-wrapper {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--surface-alt);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.pd-img-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.pd-img-nav:hover {
+    background: #000000;
+    color: #ffffff;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.pd-img-prev { left: 16px; }
+.pd-img-next { right: 16px; }
+
+.pd-thumb-item {
+    width: 72px;
+    height: 72px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.pd-thumb-item:hover,
+.pd-thumb-item.active {
+    border-color: #000000;
+    transform: scale(1.05);
+}
