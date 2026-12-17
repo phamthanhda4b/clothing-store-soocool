@@ -127,6 +127,12 @@ public class ZaloPayService {
         String macData = APP_ID + "|" + appTransId + "|" + appUser + "|" + amountStr + "|" + appTimeStr + "|" + embedData + "|" + itemStr;
         String mac = hmacSHA256(macData, KEY1);
 
+        String appUrl = System.getenv("APP_URL");
+        if (appUrl == null || appUrl.isBlank()) {
+            appUrl = "http://localhost:8080";
+        }
+        appUrl = appUrl.replaceAll("/+$", "");
+
         String jsonBody = "{"
                 + "\"app_id\":" + Integer.parseInt(APP_ID) + ","
                 + "\"app_user\":\"" + appUser + "\","
@@ -137,8 +143,8 @@ public class ZaloPayService {
                 + "\"item\":\"" + itemStr + "\","
                 + "\"description\":\"" + description + "\","
                 + "\"bank_code\":\"\","
-                + "\"callback_url\":\"https://vint.com/callback\","
-                + "\"redirect_url\":\"http://localhost:8080/Index.html?payment=success\","
+                + "\"callback_url\":\"" + appUrl + "/api/zalopay/callback\","
+                + "\"redirect_url\":\"" + appUrl + "/index.html?payment=success\","
                 + "\"mac\":\"" + mac + "\""
                 + "}";
 
