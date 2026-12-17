@@ -374,23 +374,15 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             currentSlide = 1;
             track.style.transition = 'none';
             track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
-            setActiveSlideClass(currentSlide, false);
+
+            // Trigger smooth Ken Burns + text reveal on Slide 1 right after paint
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    setActiveSlideClass(currentSlide, false);
+                });
+            });
 
             track.addEventListener('transitionend', handleLoopReset);
-
-            const heroSection = document.querySelector('.hero');
-            if (heroSection && !heroSection.dataset.hoverBound) {
-                heroSection.dataset.hoverBound = 'true';
-                heroSection.addEventListener('mouseenter', () => {
-                    isHeroHovered = true;
-                    heroSection.classList.add('is-paused');
-                });
-                heroSection.addEventListener('mouseleave', () => {
-                    isHeroHovered = false;
-                    heroSection.classList.remove('is-paused');
-                });
-            }
-
             updateDots(true);
         }
 
@@ -484,7 +476,7 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             clearInterval(slideInterval);
             slideInterval = setInterval(() => {
                 const heroSection = document.querySelector('.hero');
-                if (document.hidden || isHeroHovered || isSlideTransitioning) return;
+                if (document.hidden || isSlideTransitioning) return;
                 if (heroSection && heroSection.classList.contains('is-dragging')) return;
                 moveToSlide(currentSlide + 1, true);
             }, HERO_AUTOPLAY_MS);
