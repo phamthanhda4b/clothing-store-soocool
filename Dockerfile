@@ -21,6 +21,6 @@ COPY --from=build /build/target/quarkus-app/quarkus/ /app/quarkus/
 
 EXPOSE 8080
 
-ENV JAVA_OPTS="-Xms64m -Xmx320m -XX:+UseSerialGC"
+ENV JAVA_OPTS="-Xms64m -Xmx320m -XX:+UseSerialGC -Duser.timezone=Asia/Ho_Chi_Minh"
 
 ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -Dquarkus.http.host=0.0.0.0 -Dquarkus.http.port=${PORT:-8080} -jar /app/quarkus-run.jar"]

@@ -22,9 +22,24 @@ import java.util.*;
 @ApplicationScoped
 public class ZaloPayService {
 
-    private static final String APP_ID = "2553";
-    private static final String KEY1 = "PcY4iZIKFCIdgZvA6ueMcMHHUbRLYjPL";
-    private static final String KEY2 = "kLtgPl8HHhfvMuDHPwKfgfsY4Ydm9eIz";
+    private static final String DEFAULT_APP_ID = "2554";
+    private static final String DEFAULT_KEY1 = "sdngKKJmqEMzvh5QQcdD2A9XBSKUNaYn";
+    private static final String DEFAULT_KEY2 = "trMrHtvjo6myautxDUiAcYsVtaeQ8nhf";
+
+    private String getAppId() {
+        String v = System.getenv("ZALOPAY_APP_ID");
+        return (v != null && !v.isBlank()) ? v.trim() : DEFAULT_APP_ID;
+    }
+
+    private String getKey1() {
+        String v = System.getenv("ZALOPAY_KEY1");
+        return (v != null && !v.isBlank()) ? v.trim() : DEFAULT_KEY1;
+    }
+
+    private String getKey2() {
+        String v = System.getenv("ZALOPAY_KEY2");
+        return (v != null && !v.isBlank()) ? v.trim() : DEFAULT_KEY2;
+    }
 
     @Inject
     InvoiceRepository invoiceRepository;
@@ -113,45 +128,58 @@ public class ZaloPayService {
             }
         }
 
-        long appTimeLong = System.currentTimeMillis();
-        String appTimeStr = String.valueOf(appTimeLong);
-        String uniqueId = UUID.randomUUID().toString().substring(0, 12).toUpperCase().replace("-", "");
-        String appTransId = new SimpleDateFormat("yyMMdd").format(new Date()) + "_" + uniqueId;
-        String appUser = "vint_user";
-        String amountStr = String.valueOf(amount);
-
-        String embedData = "{\"invoice_id\":" + inv.id + "}";
-        String itemStr = "[]";
-        String description = "Thanh toan don hang #" + inv.id;
-
-        String macData = APP_ID + "|" + appTransId + "|" + appUser + "|" + amountStr + "|" + appTimeStr + "|" + embedData + "|" + itemStr;
-        String mac = hmacSHA256(macData, KEY1);
-
         String appUrl = System.getenv("APP_URL");
         if (appUrl == null || appUrl.isBlank()) {
-            appUrl = "http://localhost:8080";
+            String railwayDomain = System.getenv("RAILWAY_PUBLIC_DOMAIN");
+            if (railwayDomain != null && !railwayDomain.isBlank()) {
+                appUrl = "https://" + railwayDomain.trim();
+            } else {
+                appUrl = "http://localhost:8080";
+            }
         }
         appUrl = appUrl.replaceAll("/+$", "");
 
-        String jsonBody = "{"
-                + "\"app_id\":" + Integer.parseInt(APP_ID) + ","
-                + "\"app_user\":\"" + appUser + "\","
-                + "\"app_trans_id\":\"" + appTransId + "\","
-                + "\"app_time\":" + appTimeLong + ","
-                + "\"amount\":" + amount + ","
-                + "\"embed_data\":\"" + embedData.replace("\"", "\\\"") + "\","
-                + "\"item\":\"" + itemStr + "\","
-                + "\"description\":\"" + description + "\","
-                + "\"bank_code\":\"\","
-                + "\"callback_url\":\"" + appUrl + "/api/zalopay/callback\","
-                + "\"redirect_url\":\"" + appUrl + "/index.html?payment=success\","
-                + "\"mac\":\"" + mac + "\""
-                + "}";
+        String appId = getAppId();
+        String key1 = getKey1();
+
+        long appTimeLong = System.currentTimeMillis();
+        String appTimeStr = String.valueOf(appTimeLong);
+        String uniqueId = UUID.randomUUID().toString().substring(0, 12).toUpperCase().replace("-", "");
+        SimpleDateFormat vnDateFmt = new SimpleDateFormat("yyMMdd");
+        vnDateFmt.setTimeZone(TimeZone.getTimeZone("Asia/Ho_Chi_Minh"));
+        String appTransId = vnDateFmt.format(new Date(appTimeLong)) + "_" + uniqueId;
+        String appUser = "vint_user";
+        String amountStr = String.valueOf(amount);
+
+        String redirectUrl = appUrl + "/index.html?payment=success";
+        JSONObject embedJson = new JSONObject();
+        embedJson.put("invoice_id", inv.id);
+        embedJson.put("redirecturl", redirectUrl);
+        String embedData = embedJson.toString();
+
+        String itemStr = "[]";
+        String description = "Thanh toan don hang #" + inv.id;
+
+        String macData = appId + "|" + appTransId + "|" + appUser + "|" + amountStr + "|" + appTimeStr + "|" + embedData + "|" + itemStr;
+        String mac = hmacSHA256(macData, key1);
+
+        JSONObject payload = new JSONObject();
+        payload.put("app_id", Integer.parseInt(appId));
+        payload.put("app_user", appUser);
+        payload.put("app_trans_id", appTransId);
+        payload.put("app_time", appTimeLong);
+        payload.put("amount", amount);
+        payload.put("embed_data", embedData);
+        payload.put("item", itemStr);
+        payload.put("description", description);
+        payload.put("bank_code", "");
+        payload.put("callback_url", appUrl + "/api/zalopay/callback");
+        payload.put("mac", mac);
 
         try (Client client = ClientBuilder.newClient()) {
             Response zlpResponse = client.target("https://sb-openapi.zalopay.vn/v2/create")
                     .request(MediaType.APPLICATION_JSON)
-            .post(Entity.entity(jsonBody, MediaType.APPLICATION_JSON));
+                    .post(Entity.entity(payload.toString(), MediaType.APPLICATION_JSON));
 
             String responseBody = zlpResponse.readEntity(String.class);
             JSONObject zlpJson = new JSONObject(responseBody);
@@ -160,7 +188,8 @@ public class ZaloPayService {
                 zlpJson.put("invoiceId", inv.id);
                 return zlpJson.toString();
             } else {
-                String msg = zlpJson.optString("return_message", "Lỗi ZaloPay");
+                String msg = zlpJson.optString("sub_return_message", "");
+                if (msg.isBlank()) msg = zlpJson.optString("return_message", "Lỗi ZaloPay");
                 throw new RuntimeException(msg);
             }
         }
@@ -174,7 +203,7 @@ public class ZaloPayService {
             String dataStr = cbData.getString("data");
             String reqMac = cbData.getString("mac");
 
-            String expMac = hmacSHA256(dataStr, KEY2);
+            String expMac = hmacSHA256(dataStr, getKey2());
             if (!expMac.equals(reqMac)) {
                 result.put("return_code", -1);
                 result.put("return_message", "mac not equal");
