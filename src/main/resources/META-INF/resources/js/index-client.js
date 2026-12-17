@@ -697,17 +697,13 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             }
         }
 
-        function applyBannersFromStorage() {
+        function applyBannerConfig(config) {
+            if (!config) return;
             try {
-                const raw = localStorage.getItem('vf_banners');
-                if (!raw) return;
-                const config = JSON.parse(raw);
-                if (!config) return;
-
                 // Hero slides
-                if (Array.isArray(config.hero)) {
+                if (Array.isArray(config.hero) && config.hero.length > 0) {
                     const slideEls = document.querySelectorAll('.hero-slide');
-                    if (slideEls.length >= 5) {
+                    if (slideEls.length >= 5 && config.hero.length >= 3) {
                         applyBannerToSlideElement(slideEls[0], config.hero[2]);
                         applyBannerToSlideElement(slideEls[1], config.hero[0]);
                         applyBannerToSlideElement(slideEls[2], config.hero[1]);
@@ -755,11 +751,37 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
                         }
                     }
                 }
-            } catch(e) {
-                console.error('Lỗi load banner:', e);
+            } catch (e) {
+                console.error('Lỗi hiển thị banner:', e);
             }
         }
+
+        function applyBannersFromStorage() {
+            try {
+                const raw = localStorage.getItem('vf_banners');
+                if (raw) applyBannerConfig(JSON.parse(raw));
+            } catch (e) {
+                console.error('Lỗi load banner cache:', e);
+            }
+        }
+
+        async function loadBannersFromServer() {
+            try {
+                const res = await fetch('/api/banners');
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data) {
+                        applyBannerConfig(data);
+                        try { localStorage.setItem('vf_banners', JSON.stringify(data)); } catch (e) {}
+                    }
+                }
+            } catch (e) {
+                console.error('Lỗi load banner từ server:', e);
+            }
+        }
+
         applyBannersFromStorage();
+        loadBannersFromServer();
         window.addEventListener('storage', (e) => {
             if (e.key === 'vf_banners') applyBannersFromStorage();
         });
@@ -862,6 +884,7 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
                 
                 loadWishlist();
                 applyBannersFromStorage();
+                loadBannersFromServer();
                 initHeroDragSwipe();
                 applyFilters();
             } catch (err) {

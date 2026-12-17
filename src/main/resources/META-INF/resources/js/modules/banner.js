@@ -1,4 +1,4 @@
-// ===== Banner / Slide Manager Module =====
+// ===== Banner / Slide Manager Module (Backed by MySQL /api/banners) =====
 
 const LS_KEY = 'vf_banners';
 
@@ -36,26 +36,41 @@ const DEFAULT_SPORTS_BANNER = {
     subtitle: "Khám phá bộ sưu tập trang phục thể thao thoáng khí, co giãn 4 chiều tối ưu cho mọi hoạt động thể thao & vận động mạnh."
 };
 
-function loadBannersData() {
+function loadBannersFromLocal() {
     try {
         const raw = localStorage.getItem(LS_KEY);
         if (raw) return JSON.parse(raw);
-    } catch(e) {}
-    return { hero: [...DEFAULT_HERO_BANNERS], sports: { ...DEFAULT_SPORTS_BANNER } };
+    } catch (e) {}
+    return { hero: [...DEFAULT_HERO_BANNERS.map(b => ({ ...b }))], sports: { ...DEFAULT_SPORTS_BANNER } };
 }
 
-function saveBannersData(data) {
-    localStorage.setItem(LS_KEY, JSON.stringify(data));
+function cacheBannersLocal(data) {
+    try {
+        localStorage.setItem(LS_KEY, JSON.stringify(data));
+    } catch (e) {}
 }
 
-let currentBanners = loadBannersData();
+let currentBanners = loadBannersFromLocal();
 let currentEditTarget = null; // { type: 'hero'|'sports', index: number|null }
 let pendingImageUrl = null;
 
-export function init() {
-    currentBanners = loadBannersData();
+export async function init() {
     renderHeroBanners();
     renderSportsBanner();
+    try {
+        const res = await fetch('/api/banners');
+        if (res.ok) {
+            const data = await res.json();
+            if (data && Array.isArray(data.hero) && data.hero.length > 0) {
+                currentBanners = data;
+                cacheBannersLocal(data);
+                renderHeroBanners();
+                renderSportsBanner();
+            }
+        }
+    } catch (e) {
+        console.error('Lỗi tải banner từ server:', e);
+    }
 }
 
 function renderHeroBanners() {
@@ -106,7 +121,7 @@ function renderHeroBanners() {
 
 function renderSportsBanner() {
     const el = document.getElementById('sportsBannerCard');
-    if (!el) return;
+    if (!el || !currentBanners.sports) return;
     const b = currentBanners.sports;
     el.innerHTML = `
         <div class="banner-card">
@@ -145,6 +160,7 @@ window.updateHeroBannerField = (index, field, value) => {
 };
 
 window.updateSportsBannerField = (field, value) => {
+    if (!currentBanners.sports) return;
     currentBanners.sports[field] = value;
 };
 
@@ -153,11 +169,13 @@ window.openBannerImgModal = (type, index) => {
     pendingImageUrl = null;
     const urlInp = document.getElementById('bannerUrlInput');
     if (urlInp) urlInp.value = '';
+    const fileInp = document.getElementById('bannerFileInput');
+    if (fileInp) fileInp.value = '';
     const prevBox = document.getElementById('bannerUrlPreview');
     if (prevBox) prevBox.style.display = 'none';
     const titleEl = document.getElementById('bannerImgModalTitle');
-    if (titleEl) titleEl.textContent = type === 'sports' ? 'Đổi ảnh Banner Thể Thao' : `Đổi ảnh Slide ${(index||0) + 1}`;
-    
+    if (titleEl) titleEl.textContent = type === 'sports' ? 'Đổi ảnh Banner Thể Thao' : `Đổi ảnh Slide ${(index || 0) + 1}`;
+
     if (typeof window.openModal === 'function') {
         window.openModal('bannerImgModal');
     } else {
@@ -191,46 +209,54 @@ window.previewBannerUrl = () => {
     }
 };
 
+function compressImageToDataUrl(file, maxWidth = 1920, quality = 0.85) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => resolve(reader.result);
+            img.onload = () => {
+                let { width, height } = img;
+                if (width > maxWidth) {
+                    height = Math.round((height * maxWidth) / width);
+                    width = maxWidth;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = width;
+                canvas.height = height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, width, height);
+                try {
+                    const out = canvas.toDataURL('image/jpeg', quality);
+                    resolve(out.length < reader.result.length ? out : reader.result);
+                } catch (err) {
+                    resolve(reader.result);
+                }
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+
 window.handleBannerFile = async (input) => {
     if (!input.files || !input.files[0]) return;
     const file = input.files[0];
-    if (file.size > 5 * 1024 * 1024) {
-        alert('Ảnh không được vượt quá 5MB');
+    if (file.size > 10 * 1024 * 1024) {
+        alert('Ảnh không được vượt quá 10MB');
         return;
     }
 
-    // Try uploading via API
     try {
-        const base64Data = await new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.onload = () => resolve(reader.result);
-            reader.onerror = reject;
-            reader.readAsDataURL(file);
-        });
-
-        const res = await fetch('/api/products/upload', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ filename: file.name, base64Data })
-        });
-        const data = await res.json();
-        if (data && data.url) {
-            pendingImageUrl = data.url;
-        } else {
-            throw new Error('No URL returned');
-        }
-    } catch(e) {
-        // Fallback: use base64 directly (stored in localStorage)
-        const reader = new FileReader();
-        reader.onload = () => { pendingImageUrl = reader.result; };
-        reader.readAsDataURL(file);
+        const dataUrl = await compressImageToDataUrl(file, 1920, 0.85);
+        pendingImageUrl = dataUrl;
+        document.getElementById('bannerUrlPreviewImg').src = dataUrl;
+        document.getElementById('bannerUrlPreview').style.display = 'block';
+        document.getElementById('bannerUrlInput').value = '';
+    } catch (e) {
+        alert('Không thể đọc file ảnh: ' + e.message);
     }
-
-    // Show preview from file
-    const objectUrl = URL.createObjectURL(file);
-    document.getElementById('bannerUrlPreviewImg').src = objectUrl;
-    document.getElementById('bannerUrlPreview').style.display = 'block';
-    document.getElementById('bannerUrlInput').value = '';
 };
 
 window.applyBannerImage = () => {
@@ -246,31 +272,50 @@ window.applyBannerImage = () => {
     if (type === 'hero' && index !== null && currentBanners.hero[index]) {
         currentBanners.hero[index].imageUrl = pendingImageUrl;
         renderHeroBanners();
-    } else if (type === 'sports') {
+    } else if (type === 'sports' && currentBanners.sports) {
         currentBanners.sports.imageUrl = pendingImageUrl;
         renderSportsBanner();
     }
     window.closeBannerImgModal();
     const notifyFn = window.notify || ((msg) => alert(msg));
-    notifyFn('Đã áp dụng ảnh mới! Nhớ nhấn "Lưu tất cả thay đổi" để hoàn tất.', 'success');
+    notifyFn('Đã áp dụng ảnh mới! Nhớ nhấn "Lưu tất cả thay đổi" để lưu lên server.', 'success');
 };
 
-window.saveBanners = () => {
-    saveBannersData(currentBanners);
-    // Show success notification
+window.saveBanners = async () => {
     const notifyFn = window.notify || ((msg) => alert(msg));
-    notifyFn('✅ Đã lưu banner thành công! Vào lại trang chủ để xem thay đổi.', 'success');
+    try {
+        const res = await fetch('/api/banners', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(currentBanners)
+        });
+        if (!res.ok) {
+            const err = await res.json().catch(() => ({}));
+            throw new Error(err.message || ('HTTP ' + res.status));
+        }
+        const saved = await res.json();
+        currentBanners = saved;
+        cacheBannersLocal(saved);
+        notifyFn('✅ Đã lưu banner lên database thành công! Mọi người dùng sẽ thấy banner mới.', 'success');
+    } catch (e) {
+        console.error('Lỗi lưu banner:', e);
+        notifyFn('❌ Lỗi lưu banner: ' + e.message, 'error');
+    }
 };
 
-window.resetBannersToDefault = () => {
+window.resetBannersToDefault = async () => {
     if (!confirm('Khôi phục tất cả banner về mặc định ban đầu?')) return;
-    currentBanners = {
-        hero: [...DEFAULT_HERO_BANNERS.map(b => ({...b}))],
-        sports: { ...DEFAULT_SPORTS_BANNER }
-    };
-    saveBannersData(currentBanners);
-    renderHeroBanners();
-    renderSportsBanner();
     const notifyFn = window.notify || ((msg) => alert(msg));
-    notifyFn('Đã khôi phục về mặc định!', 'info');
+    try {
+        const res = await fetch('/api/banners/reset', { method: 'POST' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        currentBanners = data;
+        cacheBannersLocal(data);
+        renderHeroBanners();
+        renderSportsBanner();
+        notifyFn('Đã khôi phục tất cả banner về mặc định!', 'info');
+    } catch (e) {
+        notifyFn('❌ Lỗi khôi phục banner: ' + e.message, 'error');
+    }
 };
