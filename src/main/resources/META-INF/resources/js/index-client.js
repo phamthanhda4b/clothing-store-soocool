@@ -331,6 +331,23 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
         let currentSlide = 1;
         let slideInterval;
         let isSlideTransitioning = false;
+        let isHeroHovered = false;
+        const HERO_AUTOPLAY_MS = 5500;
+
+        function setActiveSlideClass(index, instant = false) {
+            const track = document.getElementById('heroTrack');
+            if (!track) return;
+            const slides = track.querySelectorAll('.hero-slide');
+            slides.forEach((s, i) => {
+                if (instant) s.classList.add('no-anim');
+                else s.classList.remove('no-anim');
+                s.classList.toggle('is-active', i === index);
+            });
+            if (instant) {
+                void track.offsetWidth;
+                slides.forEach(s => s.classList.remove('no-anim'));
+            }
+        }
 
         function setupHeroTrack() {
             const track = document.getElementById('heroTrack');
@@ -344,42 +361,63 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             // Clone last slide and prepend to beginning
             const lastSlideClone = originalSlides[originalSlides.length - 1].cloneNode(true);
             lastSlideClone.classList.add('hero-slide-clone');
+            lastSlideClone.classList.remove('is-active');
             track.insertBefore(lastSlideClone, originalSlides[0]);
 
             // Clone first slide and append to end
             const firstSlideClone = originalSlides[0].cloneNode(true);
             firstSlideClone.classList.add('hero-slide-clone');
+            firstSlideClone.classList.remove('is-active');
             track.appendChild(firstSlideClone);
 
             // Initial position is Slide 1 (index 1)
             currentSlide = 1;
             track.style.transition = 'none';
-            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+            setActiveSlideClass(currentSlide, false);
 
             track.addEventListener('transitionend', handleLoopReset);
-            updateDots();
+
+            const heroSection = document.querySelector('.hero');
+            if (heroSection && !heroSection.dataset.hoverBound) {
+                heroSection.dataset.hoverBound = 'true';
+                heroSection.addEventListener('mouseenter', () => {
+                    isHeroHovered = true;
+                    heroSection.classList.add('is-paused');
+                });
+                heroSection.addEventListener('mouseleave', () => {
+                    isHeroHovered = false;
+                    heroSection.classList.remove('is-paused');
+                });
+            }
+
+            updateDots(true);
         }
 
-        function handleLoopReset() {
+        function handleLoopReset(e) {
             const track = document.getElementById('heroTrack');
             if (!track) return;
+            if (e && (e.target !== track || e.propertyName !== 'transform')) return;
+
             const totalSlides = track.querySelectorAll('.hero-slide').length;
             const realCount = totalSlides - 2;
 
             if (currentSlide >= totalSlides - 1) { // Reached first slide clone at end
                 currentSlide = 1;
                 track.style.transition = 'none';
-                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+                setActiveSlideClass(currentSlide, true);
             } else if (currentSlide <= 0) { // Reached last slide clone at start
                 currentSlide = realCount;
                 track.style.transition = 'none';
-                track.style.transform = `translateX(-${currentSlide * 100}%)`;
+                track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+                setActiveSlideClass(currentSlide, true);
             }
             isSlideTransitioning = false;
-            updateDots();
+            updateDots(false);
         }
 
-        function updateDots() {
+        function updateDots(restartProgress = true) {
             const dots = document.querySelectorAll('.hero-dot');
             if (dots.length === 0) return;
             let realIdx = 0;
@@ -391,7 +429,12 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
                 realIdx = 2;
             }
             dots.forEach((d, i) => {
-                d.classList.toggle('active', i === realIdx);
+                const isActive = i === realIdx;
+                if (restartProgress && isActive) {
+                    d.classList.remove('active');
+                    void d.offsetWidth;
+                }
+                d.classList.toggle('active', isActive);
             });
         }
 
@@ -399,16 +442,29 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             const track = document.getElementById('heroTrack');
             if (!track) return;
 
-            currentSlide = index;
-            updateDots();
+            const totalSlides = track.querySelectorAll('.hero-slide').length;
+            const clampedIndex = Math.max(0, Math.min(totalSlides - 1, index));
+
+            currentSlide = clampedIndex;
+            updateDots(true);
 
             if (smooth) {
                 isSlideTransitioning = true;
-                track.style.transition = 'transform 0.5s cubic-bezier(0.25, 1, 0.5, 1)';
+                track.style.transition = 'transform 0.9s cubic-bezier(0.22, 1, 0.36, 1)';
             } else {
+                isSlideTransitioning = false;
                 track.style.transition = 'none';
             }
-            track.style.transform = `translateX(-${currentSlide * 100}%)`;
+            track.style.transform = `translate3d(-${currentSlide * 100}%, 0, 0)`;
+            setActiveSlideClass(currentSlide, !smooth);
+
+            // Safety fallback in case transitionend is skipped
+            if (smooth) {
+                clearTimeout(track._transitionFallback);
+                track._transitionFallback = setTimeout(() => {
+                    if (isSlideTransitioning) handleLoopReset();
+                }, 980);
+            }
         }
 
         window.changeSlide = (direction) => {
@@ -419,6 +475,7 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
 
         window.goToSlide = (dotIndex) => {
             if (isSlideTransitioning) return;
+            if (currentSlide === dotIndex + 1) return;
             moveToSlide(dotIndex + 1, true);
             resetSlideInterval();
         };
@@ -427,9 +484,10 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             clearInterval(slideInterval);
             slideInterval = setInterval(() => {
                 const heroSection = document.querySelector('.hero');
+                if (document.hidden || isHeroHovered || isSlideTransitioning) return;
                 if (heroSection && heroSection.classList.contains('is-dragging')) return;
                 moveToSlide(currentSlide + 1, true);
-            }, 5000);
+            }, HERO_AUTOPLAY_MS);
         }
 
         setupHeroTrack();
@@ -478,7 +536,7 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
 
                 const currentPercent = -currentSlide * 100;
                 const diffPercent = (diff / heroWidth) * 100;
-                track.style.transform = `translateX(${currentPercent + diffPercent}%)`;
+                track.style.transform = `translate3d(${currentPercent + diffPercent}%, 0, 0)`;
             };
 
             const onEnd = () => {
@@ -653,7 +711,13 @@ import { doLogin, doRegister, doLogout, currentUser, checkAuth } from './auth.js
             if (!el || !b) return;
             const overlay = b.overlay || '';
             if (b.imageUrl) {
-                el.style.backgroundImage = overlay ? `linear-gradient(${overlay}, ${overlay}), url('${b.imageUrl}')` : `url('${b.imageUrl}')`;
+                let bgEl = el.querySelector('.hero-bg');
+                if (!bgEl) {
+                    bgEl = document.createElement('div');
+                    bgEl.className = 'hero-bg';
+                    el.prepend(bgEl);
+                }
+                bgEl.style.backgroundImage = overlay ? `linear-gradient(${overlay}, ${overlay}), url('${b.imageUrl}')` : `url('${b.imageUrl}')`;
             }
             const h2 = el.querySelector('.hero-content h2');
             if (h2) {
